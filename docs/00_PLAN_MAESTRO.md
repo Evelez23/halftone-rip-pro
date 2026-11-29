@@ -16,7 +16,7 @@ fallido, no ejecutado y simulado. Detente al terminar el lote.
 
 ## 1. Productos y entradas
 
-- **HRP:** aplicación Windows para separar colores y generar semitonos para talleres de serigrafía pequeños y medianos. Flask local dentro de PyWebView; funciona sin conexión. Datos en `%APPDATA%\\HalftoneRIPPro`, `%LOCALAPPDATA%\\HalftoneRIPPro` y `HKCU\\Software\\HalftoneRIPPro`.
+- **HRP:** aplicación Windows para separar colores y generar semitonos para talleres de serigrafía pequeños y medianos. Flask local dentro de PyWebView; funciona sin conexión. Datos en `%APPDATA%\HalftoneRIPPro`, `%LOCALAPPDATA%\HalftoneRIPPro` y `HKCU\Software\HalftoneRIPPro`.
 - **HRF:** utilidad gratuita e independiente que convierte PostScript a PDF con Ghostscript; sin activación, Trial ni internet. Se prevé como componente opcional del instalador HRP.
 - **Formatos:** HRP acepta `.ps` y PDF/X-4; HRF solo `.ps`. Ninguno acepta `.eps`.
 
@@ -74,7 +74,7 @@ Solo el dueño puede cerrar estas decisiones. D-013 y D-014 están decididas, no
 ## 6. Reglas de trabajo y distribución
 
 - No introducir Beta. Quitar «Beta» de nombres, títulos, ejecutables e instalador. Versión/build deben venir de `BUILD_INFO.json`, sin fallbacks hardcodeados.
-- El desinstalador no elimina `%APPDATA%\\HalftoneRIPPro`, `%LOCALAPPDATA%\\HalftoneRIPPro` ni `HKCU\\Software\\HalftoneRIPPro`.
+- El desinstalador no elimina `%APPDATA%\HalftoneRIPPro`, `%LOCALAPPDATA%\HalftoneRIPPro` ni `HKCU\Software\HalftoneRIPPro`.
 - No telemetría ni envíos silenciosos. Fallos de servicios auxiliares no bloquean el RIP.
 - Toda entrega técnica incluye ZIP, parche contra base exacta, lista de archivos modificados y resultados reales de pruebas.
 - Cada etapa demuestra su objetivo antes de autorizar la siguiente. No iniciar 2.4/2.5 sin autorización expresa.
