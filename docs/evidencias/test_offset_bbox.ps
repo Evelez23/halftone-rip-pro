@@ -1,0 +1,50 @@
+%!PS-Adobe-3.0
+%%Title: Test BoundingBox Desplazado HRF
+%%Creator: Sintetico QA
+%%BoundingBox: 200 300 600 800
+%%HiResBoundingBox: 200.00 300.00 600.00 800.00
+%%EndComments
+
+%%BeginProlog
+/box {
+  newpath
+  4 2 roll moveto
+  1 index 0 rlineto
+  0 exch rlineto
+  neg 0 rlineto
+  closepath
+} def
+%%EndProlog
+
+%%Page: 1 1
+
+% 1. Marco exterior exacto en los limites del BoundingBox (Rojo)
+% Si alguna linea roja desaparece o queda cortada, hay fallo de recorte/traslacion.
+200 300 400 500 box
+1 0 0 setrgbcolor
+4 setlinewidth
+stroke
+
+% 2. Marcas de esquina internas (Azul) para verificar precision de bordes
+0 0 1 setrgbcolor
+2 setlinewidth
+% Esquina inferior izquierda (200, 300)
+newpath 200 330 moveto 230 330 lineto 230 300 lineto stroke
+% Esquina superior derecha (600, 800)
+newpath 570 800 moveto 570 770 lineto 600 770 lineto stroke
+
+% 3. Cruz central y circulo (Verde) en el centro exacto (400, 550)
+0 0.6 0 setrgbcolor
+newpath 400 550 80 0 360 arc stroke
+newpath 200 300 moveto 600 800 lineto stroke
+newpath 200 800 moveto 600 300 lineto stroke
+
+% 4. Etiqueta de referencia
+/Helvetica findfont 14 scalefont setfont
+0 0 0 setrgbcolor
+220 545 moveto
+(ORIGEN BBOX: 200, 300 | TAMANO: 400x500 pts) show
+
+showpage
+%%Trailer
+%%EOF
