@@ -3,6 +3,13 @@
 Solo se añaden entradas (la más reciente arriba). Cada entrada: fecha, qué se hizo, evidencia y estado con etiquetas:
 **probado y aprobado / fallido / no ejecutado / simulado** · y la certeza: **VERIFICADO** (revisado directamente en código o evidencia) / **VERIFICADO POR EL DUEÑO** (prueba o resultado confirmado directamente por el propietario) / **REPORTADO** (lo comunica un agente, sin verificación independiente) / **PENDIENTE**. Un lote puede quedar además **ACEPTADO CON RESERVAS** (aceptado por el dueño con limitaciones expresas).
 
+## 2026-12-07 — Documentación de previsualización, salidas de producción y T1
+
+- **Arquitectura de previsualización y salidas:** se añadió `docs/ARQUITECTURA_PREVISUALIZACION_Y_SALIDAS.md`. Registra la ruta auditada TIFF maestro → PNG de visualización/miniaturas y las salidas descargables TIFF/PDF; documenta los límites de miniaturas (800 px) y canvas (1200 px), el efecto del reescalado en tramas finas y la diferencia entre simulación visual y cambios aplicados al raster de producción. La descripción se basa en la auditoría de código reportada el 2026-12-06; no representa una nueva ejecución de pruebas.
+- **Hallazgo de T1:** la nota `rip.processingNote` decía que existía un «PNG exportado». La auditoría reportó que no hay descarga/exportación PNG de separaciones: `/api/sep_image` sirve un PNG para visualización (`as_attachment=False)); los resultados descargables son TIFF y PDF.
+- **Cambio T1:** el dueño compartió un diff que sustituye esa afirmación por referencias a TIFF y PDF en `static/js/core/language/translations/es.js`, `static/js/core/language/translations/en.js` y `templates/index.html` (REPORTADO por diff recibido). No se reportaron cambios de lógica. **Verificación visual en español e inglés: PENDIENTE.** T1 no se declara cerrada hasta revisar ambas vistas.
+- **Alcance:** esta documentación no implementa ni autoriza cambios en H11, B1–B3 ni en el defecto independiente de ZIP obsoleto tras `remove_channel`.
+
 ## 2026-11-28 — Sincronización documental: Lote 2.3 aceptado con reservas
 
 - **Lote 2.3 (splash): ACEPTADO CON RESERVAS** por el dueño (decisión D-021; la aceptación se comunicó en conversaciones anteriores y no estaba registrada). Reservas:
