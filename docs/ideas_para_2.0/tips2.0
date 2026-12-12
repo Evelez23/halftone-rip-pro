@@ -1,0 +1,70 @@
+Entendido perfectamente. No quieres "consejos de manual", quieres **micro-insights de taller** que hagan que el diseñador diga *"carajo, no había pensado en eso"* antes de quemar la pantalla.
+
+Aquí tienes **20 Tips de nivel RIP** específicamente curados para que aparezcan en HalfTone RIP Pro, organizados por el momento exacto en que el usuario los necesita:
+
+---
+
+### **Al importar el arte (Pre-flight)**
+
+**1.** *"Tu negro enriquecido (Rich Black) de 300% total saturará la malla 230. Para serigrafía, usa 'Negro de 2 tintas': Cian 40% + Negro 100%. Seca más rápido y no se deslava en el curado."*
+
+**2.** *"Detecté transparencias en tu archivo. El RIP las va a 'aplastar', pero si esas transparencias tocan texto < 12pt, se perderán los contrafuertes. Mejor trazado antes de importar."*
+
+**3.** *"Este archivo tiene 4.2MB pero 8.5 millones de nodos. Esa 'nube de puntos' en vectores hará que tu película tarde 40 minutos en imprimirse y la emulsión se desgarre en los puntos finos. Simplifica trazados."*
+
+### **Al separar colores (Separations)**
+
+**4.** *"Estás usando Tono (Hue) para separar, pero tu azul marino y tu negro comparten el mismo canal de luminosidad. En el taller, esos dos colores se van a 'pelear' en el registro. Usa Selective Color y baja el negro 15% en esa área específica."*
+
+**5.** *"Tip de supervivencia: Si tu diseño tiene rojos y verdes adyacentes, no uses 'Overprint' por defecto. En serigrafía esos dos colores crean un marrón óptico feo. Deja 'Knockout' y asume un 0.5mm de trap."*
+
+**6.** *"Detecté degradados (gradients) de 0% a 100% en una distancia corta. En malla 230 eso son solo 22 líneas de puntos. Se verá 'escalonado', no degradado. Considera un 'falso degradado' de 5 pasos manuales o alarga la transición al 300%."*
+
+### **Al configurar medios tonos (Halftones)**
+
+**7.** *"LPI vs. Malla: Estás usando 55 LPI en una malla 200. La fórmula es LPI = Malla / 4.5 (factor de RIP). 55 LPI necesita malla 250. Si no la tienes, baja a 45 LPI o la mitad de tus puntos desaparecerán en el lavado."*
+
+**8.** *"Ángulo de puntos: Todos tus colores están a 45°. Eso crea el efecto 'moiré cruzado' cuando el textil tiene trama visible. Usa 45° para el color dominante, pero 22.5° para el secundario y 75° para el acento."*
+
+**9.** *"Tu punto mínimo es 3%. En emulsión fotopolimera, eso es un agujero de 15 micras. La tinta plastisol no pasará. Establece un 'piso' de 8% para tintas plastisol y 12% para base agua (se expanden al secar)."*
+
+**10.** *"Tip del 'punto de rescate': Si tienes sombras muy profundas (zonas 90-100%), no uses puntos al 100%. Usa un 'solido con textura' al 92%. El 100% crea una 'costra' de tinta que agrieta en el lavado; el 92% respira."*
+
+### **Al asignar tintas (Ink Mapping)**
+
+**11.** *"Estás mapeando 'Blanco' como base directa. En prendas oscuras, eso requiere 3 capas de blanco (flash entre cada una). Mejor: 'Blanco Alto Opaco' con malla 110 y paleta 70 durometro, una sola pasada gruesa."*
+
+**12.** *"Advertencia de curado: Tu 'Amarillo Process' está asignado a malla 305. Esa tinta tiene pigmentos que queman a 320°F. Con malla alta, la capa es tan fina que se cura en 45 segundos, pero el pigmento amarillo se degrada a 280°F. Baja a malla 230 o baja temperatura."*
+
+**13.** *"No uses 'Negro puro' para las líneas finas sobre fondos claros. El negro puro es 'hueco' en serigrafía. Usa 'Negro de registro' (C40 M30 Y30 K100) para que tenga 'cuerpo' y no se desvanezca en la primera lavada."*
+
+### **Al generar películas (Output)**
+
+**14.** *"Tu película está al 100% de densidad óptica. Si usas emulsión dual-cure, necesitas DMAX 1.6 (áreas negras muy densas). Si es fotopolimero puro, con 1.2 basta. Verifica con densitómetro; una película 'gris' causa 'puntos perdidos' en las sombras."*
+
+**15.** *"Registro en película: Dejaste 0.25mm de trap entre colores. En tejidos de punto (camisetas), la tela se estira 2-3% al estampar. Aumenta el trap a 0.5mm para textiles elásticos, o tendrás líneas blancas feas en el diseño."*
+
+**16.** *"No imprimas películas en 'Económico'. El modo rápido deja micro-burbujas de tinta en las áreas sólidas. Esas burbujas se convierten en 'agujeros' en la emulsión. Usa 'Calidad Foto' o 'Alta Resolución', aunque tarde más."*
+
+### **Al preparar el taller (Producción)**
+
+**17.** *"Este diseño tiene áreas de tinta sólida mayores a 4x4 pulgadas. En el piso, esas áreas se 'ventanean' (se secan en la malla). Programa un 'flood' cada 3 impresiones o reduce la viscosidad de la tinta 5% con reducer."*
+
+**18.** *"Tu secuencia de colores es: Blanco → Negro → Rojo. Error crítico: El rojo sobre negro sin flash cure se contamina. Reordena: Blanco → Flash → Rojo → Flash → Negro. El negro siempre va al final porque 'cierra' los poros."*
+
+**19.** *"Detectaste 'Underbase' pero no 'Highlight White'. Si tu diseño tiene colores claros sobre fondo oscuro, necesitas ambos: Underbase (para que el color agarre) y Highlight (para que los detalles finos 'salten'). Sin Highlight, tus amarillos se ven 'sucios'."*
+
+**20.** *"Este archivo tiene 6 colores pero tu prensa es de 4 estaciones. No intentes 'combinar' el azul y el verde en una sola pantalla con 'split fountain'. El gradiente se verá bien en el RIP, pero en el taller la mezcla se contamina después de 20 impresiones. Mejor: reduce a 4 colores usando 'Index Color' o pide 2 pasadas."*
+
+---
+
+### **Cómo implementarlos en tu RIP:**
+
+- **Context-aware:** El tip #7 solo aparece si detectas LPI > 50 y malla < 230 en los metadatos.
+- **Non-blocking:** Que sea un toast o sidebar que no detenga el flujo, pero con un "¿Por qué?" que expanda la explicación técnica.
+- **Severity levels:** 
+  - 🔴 **Crítico** (evita fallo): #5, #12, #18
+  - 🟡 **Advertencia** (calidad): #7, #9, #15  
+  - 🔵 **Pro-tip** (optimización): #1, #10, #17
+
+¿Quieres que desarrolle el sistema de lógica para que el RIP detecte cuándo mostrar cada uno (por ejemplo, analizar el histograma del canal negro para disparar el tip #1)?
