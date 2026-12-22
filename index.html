@@ -553,6 +553,37 @@
         .lab-plate[data-ink="highlight"] { filter: url(#plate-highlight); }
         .lab-plate.is-off { opacity: 0 !important; }
         .lab-plate-stack img:not([src]) { display: none; }
+        .lab-inspection-tools {
+            display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 4px;
+        }
+        .lab-inspect-btn, .lab-zoom-btn {
+            appearance:none; border:1px solid var(--line-strong); background:#171719;
+            color:var(--ink); border-radius:100px; padding:8px 12px;
+            font:600 .58rem var(--font-mono); letter-spacing:.08em; cursor:pointer;
+        }
+        .lab-inspect-btn { border-color:rgba(255,92,28,.55); color:var(--ember-2); }
+        .lab-zoom-btn[aria-pressed="true"] { background:var(--safety); color:#090909; border-color:var(--safety); }
+        .lab-magnifier {
+            position:absolute; z-index:8; width:clamp(150px, 23vw, 210px); aspect-ratio:1;
+            border:3px solid #f4f1ea; border-radius:50%; overflow:hidden;
+            box-shadow:0 8px 28px rgba(0,0,0,.65), 0 0 0 2px rgba(0,0,0,.55);
+            pointer-events:none; display:none; background:#686868;
+        }
+        .lab-magnifier.is-active { display:block; }
+        .lab-magnifier-content { position:absolute; top:0; left:0; transform-origin:top left; }
+        .lab-magnifier-content img { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; }
+        .lab-magnifier-crosshair {
+            position:absolute; inset:50% auto auto 50%; width:18px; height:18px;
+            transform:translate(-50%,-50%); border:1px solid rgba(255,255,255,.75);
+            border-radius:50%; box-shadow:0 0 0 1px rgba(0,0,0,.35);
+        }
+        @media (hover:hover) and (pointer:fine) {
+            .lab-plate-stack { cursor:crosshair; }
+            .lab-inspect-btn { display:none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .lab-magnifier, .lab-magnifier-content { transition:none !important; }
+        }
         .ink-layer { transition: opacity .35s var(--ease-out), filter .35s; }
         .ink-layer.is-off { opacity: 0 !important; }
         .lab-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
@@ -1300,6 +1331,18 @@
           <img class="ink-layer lab-plate" data-ink="yellow" src="imagenes/one%20love/4_amarillo.png" alt="Yellow separation plate" loading="lazy" decoding="async">
           <img class="ink-layer lab-plate" data-ink="black" src="imagenes/one%20love/5_negro.png" alt="Black separation plate" loading="lazy" decoding="async">
           <img class="ink-layer lab-plate" data-ink="highlight" src="imagenes/one%20love/6-_white.png" alt="Highlight white plate" loading="lazy" decoding="async">
+          <div class="lab-magnifier" id="lab-magnifier" aria-hidden="true">
+            <div class="lab-magnifier-content" id="lab-magnifier-content"></div>
+            <span class="lab-magnifier-crosshair"></span>
+          </div>
+        </div>
+        <div class="lab-inspection-tools" role="group" aria-label="Halftone inspection controls">
+          <button class="lab-inspect-btn" type="button" id="lab-inspect-toggle" aria-pressed="false" data-en="Enable loupe" data-es="Activar lupa">Enable loupe</button>
+          <span class="lab-note" data-en="MAGNIFICATION" data-es="AUMENTO">MAGNIFICATION</span>
+          <button class="lab-zoom-btn" type="button" data-lab-zoom="2" aria-pressed="true">2×</button>
+          <button class="lab-zoom-btn" type="button" data-lab-zoom="4" aria-pressed="false">4×</button>
+          <button class="lab-zoom-btn" type="button" data-lab-zoom="6" aria-pressed="false">6×</button>
+          <span class="lab-note" data-en="Move over the artwork to inspect the halftone dots" data-es="Mueve el cursor sobre el arte para inspeccionar los puntos">Move over the artwork to inspect the halftone dots</span>
         </div>
         <div class="lab-controls" role="group" aria-label="Toggle individual separation plates">
           <button class="ink-toggle" type="button" data-toggle-ink="underbase" aria-pressed="true"><span class="ink-swatch" style="background:#f4f1ea;border:1px solid #777"></span><span data-en="Underbase" data-es="Base blanca">Underbase</span></button>
@@ -2664,6 +2707,99 @@ applyLanguageImages();
     const languageObserver = new MutationObserver(updateStatus);
     languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     updateStatus();
+})();
+
+// ══════════════ HALFTONE DETAIL LOUPE ══════════════
+(function () {
+    const stage = document.getElementById('lab-plate-stack');
+    const lens = document.getElementById('lab-magnifier');
+    const content = document.getElementById('lab-magnifier-content');
+    const toggle = document.getElementById('lab-inspect-toggle');
+    const zoomButtons = Array.from(document.querySelectorAll('[data-lab-zoom]'));
+    if (!stage || !lens || !content || !toggle || !zoomButtons.length) return;
+
+    const originals = Array.from(stage.querySelectorAll('.lab-plate'));
+    const clones = originals.map(function (img) {
+        const clone = img.cloneNode(true);
+        clone.removeAttribute('id');
+        clone.alt = '';
+        clone.setAttribute('aria-hidden', 'true');
+        content.appendChild(clone);
+        return clone;
+    });
+    const lensSize = 190;
+    let magnification = 2;
+    let active = false;
+    let lastPoint = null;
+    const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+    function syncPlates() {
+        originals.forEach(function (img, index) {
+            clones[index].classList.toggle('is-off', img.classList.contains('is-off'));
+        });
+    }
+    function positionLens(clientX, clientY) {
+        const rect = stage.getBoundingClientRect();
+        const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+        const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+        const size = Math.min(lensSize, rect.width, rect.height);
+        const lensX = Math.max(0, Math.min(rect.width - size, x - size / 2));
+        const lensY = Math.max(0, Math.min(rect.height - size, y - size / 2));
+        lens.style.width = size + 'px';
+        lens.style.height = size + 'px';
+        lens.style.left = lensX + 'px';
+        lens.style.top = lensY + 'px';
+        content.style.width = (rect.width * magnification) + 'px';
+        content.style.height = (rect.height * magnification) + 'px';
+        content.style.left = (size / 2 - x * magnification) + 'px';
+        content.style.top = (size / 2 - y * magnification) + 'px';
+        syncPlates();
+        lens.classList.add('is-active');
+    }
+    function setActive(value) {
+        active = value;
+        toggle.setAttribute('aria-pressed', String(active));
+        const lang = document.documentElement.lang === 'es' ? 'es' : 'en';
+        toggle.textContent = active
+            ? (lang === 'es' ? 'Desactivar lupa' : 'Disable loupe')
+            : (lang === 'es' ? 'Activar lupa' : 'Enable loupe');
+        if (!active) lens.classList.remove('is-active');
+        else if (lastPoint) positionLens(lastPoint.x, lastPoint.y);
+    }
+    stage.addEventListener('pointerenter', function (e) {
+        if (!finePointer) return;
+        active = true;
+        lastPoint = { x:e.clientX, y:e.clientY };
+        positionLens(e.clientX, e.clientY);
+    });
+    stage.addEventListener('pointermove', function (e) {
+        lastPoint = { x:e.clientX, y:e.clientY };
+        if (finePointer || active) positionLens(e.clientX, e.clientY);
+    });
+    stage.addEventListener('pointerleave', function () {
+        if (finePointer) lens.classList.remove('is-active');
+    });
+    toggle.addEventListener('click', function () { setActive(!active); });
+    stage.addEventListener('pointerdown', function (e) {
+        if (!finePointer && active) {
+            lastPoint = { x:e.clientX, y:e.clientY };
+            positionLens(e.clientX, e.clientY);
+        }
+    });
+    zoomButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            magnification = Number(button.dataset.labZoom) || 2;
+            zoomButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+            if (lastPoint && (finePointer || active)) positionLens(lastPoint.x, lastPoint.y);
+        });
+    });
+    const plateObserver = new MutationObserver(syncPlates);
+    originals.forEach(function (img) {
+        plateObserver.observe(img, { attributes:true, attributeFilter:['class'] });
+    });
+    window.addEventListener('resize', function () {
+        if (lastPoint && lens.classList.contains('is-active')) positionLens(lastPoint.x, lastPoint.y);
+    });
 })();
 </script>
 
