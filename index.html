@@ -1093,6 +1093,180 @@
     .has-image > .img-frame-placeholder, .has-image > .gallery-placeholder { display: none; }
     .img-frame.has-image { border-style: solid; }
     .slot-tag { font-family: var(--font-mono); font-size: 0.6rem; color: var(--deep-smoke); letter-spacing: 0.08em; text-align: center; }
+
+/* ZIVAH / HRP — editorial art direction pass */
+:root {
+  --carbon:#f7f4ed;
+  --charcoal:#eee9df;
+  --steel:#e4ddd1;
+  --iron:#d3cabc;
+  --graphite:#8c8174;
+  --ember:#d94b32;
+  --ember-soft:rgba(217,75,50,.12);
+  --ember-glow:rgba(217,75,50,.22);
+  --safety:#d6a51d;
+  --safety-soft:rgba(214,165,29,.14);
+  --chalk:#191815;
+  --smoke:#5e5a53;
+  --deep-smoke:#777168;
+  --card-bg:#fffdf8;
+  --card-border:rgba(25,24,21,.12);
+  --ok:#347c55;
+  --fail:#d94b32;
+}
+body { background:var(--carbon); color:var(--chalk); }
+::selection { background:var(--ember); color:#fff; }
+.progress-bar { height:3px; }
+.nav { padding-inline:clamp(20px,4vw,64px); }
+.nav.visible { background:rgba(247,244,237,.94); border-bottom:1px solid rgba(25,24,21,.12); }
+.nav-brand img { filter:brightness(.12); }
+.nav-link { color:#625d55; }
+.nav-link:hover { color:#191815; }
+.lang-toggle { background:#fffdf8; border-color:rgba(25,24,21,.16); }
+.lang-toggle span { color:#625d55; }
+.lang-toggle span.active { background:var(--ember); color:#fff; }
+.nav-cta,.btn-primary { background:var(--ember); color:#fff; }
+.nav-cta:hover,.btn-primary:hover { background:#191815; color:#fff; }
+.btn-secondary { color:var(--chalk); border-color:#aaa092; }
+.btn-secondary:hover { border-color:var(--ember); color:var(--ember); }
+.hero {
+  min-height:min(900px,100svh);
+  justify-content:flex-start;
+  background:#171714;
+}
+.hero::after {
+  content:"";
+  position:absolute;
+  z-index:3;
+  width:min(54vw,760px);
+  height:min(74vh,700px);
+  right:-5vw;
+  top:12%;
+  pointer-events:none;
+  opacity:.92;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 27%, rgba(217,75,50,.94) 27.2% 27.8%, transparent 28%),
+    radial-gradient(circle at 50% 50%, transparent 0 39%, rgba(237,177,54,.82) 39.2% 39.8%, transparent 40%),
+    radial-gradient(circle, rgba(247,244,237,.78) 1.15px, transparent 1.6px);
+  background-size:100% 100%,100% 100%,9px 9px;
+  mask-image:radial-gradient(ellipse at 50% 50%,#000 0 46%,transparent 73%);
+  transform:rotate(-13deg);
+}
+.hero-vignette { background:linear-gradient(90deg,#171714 0%,rgba(23,23,20,.97) 36%,rgba(23,23,20,.42) 72%,rgba(23,23,20,.08) 100%); }
+.hero-content {
+  text-align:left;
+  width:min(1280px,100%);
+  max-width:1280px;
+  padding:120px clamp(24px,7vw,110px) 100px;
+}
+.hero-tag { color:#e6b947; margin-bottom:28px; letter-spacing:.18em; }
+.hero-logo-svg { width:min(280px,70vw); height:auto; }
+.hero-content > div[style*="text-align:center"] { text-align:left !important; margin-bottom:30px !important; }
+.hero-h1 { max-width:850px; font-size:clamp(3.7rem,8.7vw,8.6rem); line-height:.82; letter-spacing:-.045em; }
+.hero-h1 .line:nth-child(2) { color:#e45a3e; }
+.hero-h1 .line:nth-child(3) { color:#d7d0c5; font-size:.27em; letter-spacing:.18em; margin-top:30px; }
+.hero-desc { margin:0 0 38px; max-width:510px; color:#c1bdb4; font-size:1rem; }
+.hero-actions { justify-content:flex-start; }
+.scroll-indicator { left:auto; right:clamp(24px,5vw,72px); transform:none; }
+.marquee { background:var(--ember); color:#fff; }
+.section { padding:clamp(82px,10vw,144px) clamp(22px,5vw,72px); }
+.section.bg-steel,.confidence-section,.knowledge-section,.features-section,.roadmap-section,.specs-section { background:var(--charcoal); }
+.problem-terminal,.vie-diagram,.confidence-card,.knowledge-visual,.knowledge-item,
+.feature-card,.video-embed-wrap,.video-placeholder,.comp-side.before,.spec-cell,
+.why-card,.img-frame,.gallery-item {
+  box-shadow:0 14px 36px rgba(42,34,24,.055);
+}
+.problem-terminal { background:#1b1b18; border-color:#1b1b18; color:#f7f4ed; }
+.terminal-header { background:#292823; }
+.terminal-body { color:#d5d0c6; }
+.vie-diagram,.knowledge-visual,.knowledge-item,.feature-card,.spec-cell,.why-card,
+.video-embed-wrap,.video-placeholder,.comp-side.before { background:#fffdf8; }
+.vie-step { border-color:#e5ded3; }
+.vie-step:hover,.knowledge-item:hover,.feature-card:hover,.spec-cell:hover,.why-card:hover { background:#f4eee4; }
+.feature-card::after { background:var(--ember); }
+.feature-badge,.spec-tag { color:var(--ember); border-color:var(--ember); }
+.feature-card h3,.workflow-title,.spec-cell-title,.why-card h4 { color:#211f1b; }
+.feature-card p,.workflow-desc,.why-card p,.spec-data,.section-desc { color:#615c54; }
+.workflow-track { background:#d5ccbf; }
+.workflow-step { background:#fffdf8; }
+.workflow-step:hover { background:#f3ece1; }
+.comparison-wrap { border-color:#d5ccbf; }
+.comp-side.before { border-color:#d5ccbf; }
+.comp-side.after { background:#f8e8e1; }
+.confidence-card { background:#fffdf8; border-color:#d5ccbf; }
+.confidence-score { color:#191815; }
+.confidence-status { color:var(--ok); }
+.roadmap-col h4 { border-color:#d5ccbf; }
+.footer { border-color:#d5ccbf; }
+.footer-brand img { filter:brightness(.12); }
+.cta-section { background:#1b1b18; color:#f7f4ed; }
+.cta-desc { color:#c1bdb4; }
+.cta-h2 .em { color:#e45a3e; }
+.footer-copy,.footer-nav-col a { color:#615c54; }
+.story-quote { color:var(--ember); }
+.section-h2 .em { color:var(--ember); }
+.section-h2 .safe { color:#b58712; }
+
+/* Interactive separation study */
+.separation-lab {
+  max-width:1400px; margin:0 auto; padding:clamp(76px,9vw,128px) clamp(22px,5vw,72px);
+  background:#e9e2d6; color:#191815; position:relative; overflow:hidden;
+}
+.separation-lab::before {
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.23;
+  background-image:radial-gradient(#81796e .7px,transparent .8px); background-size:8px 8px;
+  mask-image:linear-gradient(90deg,transparent,#000 35%,#000 75%,transparent);
+}
+.lab-topline { display:flex; justify-content:space-between; gap:20px; align-items:center; position:relative; z-index:1; }
+.lab-index,.lab-note,.lab-caption { font:600 .62rem var(--font-mono); text-transform:uppercase; letter-spacing:.16em; color:#777064; }
+.lab-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(320px,.82fr); gap:clamp(36px,7vw,100px); align-items:center; position:relative; z-index:1; margin-top:34px; }
+.lab-copy .section-h2 { max-width:650px; font-size:clamp(3rem,6vw,6.2rem); line-height:.86; }
+.lab-copy .section-desc { max-width:470px; }
+.lab-artboard {
+  background:#f9f6ef; border:1px solid #c9c0b3; padding:clamp(16px,3vw,34px);
+  box-shadow:16px 16px 0 rgba(25,24,21,.10); transform:rotate(1.2deg);
+}
+.lab-artboard-head { display:flex; justify-content:space-between; font:600 .58rem var(--font-mono); color:#777064; letter-spacing:.1em; text-transform:uppercase; padding-bottom:12px; border-bottom:1px solid #ddd5c9; }
+.lab-svg { display:block; width:100%; height:auto; margin:12px auto 4px; }
+.ink-layer { transition:opacity .28s ease; }
+.ink-layer.is-off { opacity:0 !important; }
+.lab-controls { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+.ink-toggle {
+  display:inline-flex; align-items:center; gap:9px; padding:10px 13px; border:1px solid #c9c0b3;
+  background:#fffdf8; color:#25231f; font:600 .65rem var(--font-mono); cursor:pointer;
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.ink-toggle:hover { transform:translateY(-2px); border-color:#25231f; }
+.ink-toggle[aria-pressed="false"] { opacity:.48; background:transparent; }
+.ink-swatch { width:10px; height:10px; border-radius:50%; display:inline-block; }
+.lab-reset { border:0; background:#191815; color:#fff; padding:10px 14px; font:600 .62rem var(--font-mono); text-transform:uppercase; letter-spacing:.08em; cursor:pointer; }
+.lab-status { min-height:22px; margin-top:12px; font:500 .62rem var(--font-mono); color:#777064; }
+.lab-footnote { margin-top:18px; font-size:.68rem; color:#777064; line-height:1.6; }
+@media(max-width:900px) {
+  .hero::after { right:-24vw; width:72vw; opacity:.55; }
+  .hero-content { padding-top:140px; }
+  .lab-layout { grid-template-columns:1fr; }
+  .lab-artboard { max-width:650px; width:100%; margin:0 auto; }
+  .nav-links { gap:14px; }
+}
+@media(max-width:700px) {
+  .hero { min-height:820px; min-height:100svh; }
+  .hero-content { padding:130px 24px 110px; }
+  .hero-h1 { font-size:clamp(3.2rem,15vw,5.5rem); }
+  .hero-h1 .line:nth-child(3) { font-size:.24em; line-height:1.2; }
+  .hero::after { width:100vw; height:48vh; top:48%; right:-40vw; opacity:.32; }
+  .hero-vignette { background:linear-gradient(90deg,#171714 0%,rgba(23,23,20,.9) 65%,rgba(23,23,20,.35) 100%); }
+  .lab-topline { align-items:flex-start; flex-direction:column; }
+  .lab-copy .section-h2 { font-size:clamp(2.8rem,13vw,4.5rem); }
+  .lab-artboard { transform:none; padding:14px; }
+  .ink-toggle { flex:1 1 calc(50% - 8px); justify-content:center; }
+  .lab-reset { flex:1 1 100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero *, .marquee-inner, .pulse-dot, .scroll-line::after { animation:none !important; transition:none !important; }
+  html { scroll-behavior:auto; }
+}
+
 </style>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230a0a0a%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27 fill=%27%23e8520a%27/%3E%3C/svg%3E">
 </head>
@@ -1175,6 +1349,66 @@
         </div>
     </div>
 </section>
+
+<section class="separation-lab" id="separation-lab" aria-labelledby="lab-title">
+  <div class="lab-topline">
+    <span class="lab-index" data-en="A closer look · 01 / Color separations" data-es="De cerca · 01 / Separaciones de color">A closer look · 01 / Color separations</span>
+    <span class="lab-note" data-en="Interactive print study" data-es="Demostración interactiva de impresión">Interactive print study</span>
+  </div>
+  <div class="lab-layout">
+    <div class="lab-copy reveal">
+      <div class="eyebrow" data-en="The language of print" data-es="El lenguaje de la impresión">The language of print</div>
+      <h2 class="section-h2" id="lab-title">
+        <span data-en="One image." data-es="Una imagen.">One image.</span><br>
+        <span class="em" data-en="Separate inks." data-es="Tintas separadas.">Separate inks.</span>
+      </h2>
+      <p class="section-desc" data-en="Screen printing builds an image from individual color separations. Switch each ink on or off and watch how the layers combine. This is a visual study of the process—not a live preview generated by HRP." data-es="La serigrafía construye una imagen a partir de separaciones de color individuales. Activa o desactiva cada tinta y observa cómo se combinan las capas. Es una demostración visual del proceso, no una vista previa generada por HRP.">Screen printing builds an image from individual color separations. Switch each ink on or off and watch how the layers combine. This is a visual study of the process—not a live preview generated by HRP.</p>
+      <p class="lab-footnote" data-en="A small interactive explanation of the craft behind the software." data-es="Una pequeña explicación interactiva del oficio que hay detrás del software.">A small interactive explanation of the craft behind the software.</p>
+    </div>
+    <div class="reveal reveal-d2">
+      <div class="lab-artboard">
+        <div class="lab-artboard-head">
+          <span data-en="Separation preview / CMYK" data-es="Vista de separaciones / CMYK">Separation preview / CMYK</span>
+          <span>HRP · 001</span>
+        </div>
+        <svg class="lab-svg" viewBox="0 0 620 430" role="img" aria-label="Illustrative overlapping halftone color separations">
+          <defs>
+            <pattern id="lab-cyan-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.65" fill="#00a6c7"/></pattern>
+            <pattern id="lab-magenta-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.65" fill="#d72c83"/></pattern>
+            <pattern id="lab-yellow-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.65" fill="#e3b51e"/></pattern>
+            <pattern id="lab-black-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.65" fill="#25231f"/></pattern>
+          </defs>
+          <rect x="8" y="8" width="604" height="414" fill="#f1ece2"/>
+          <g class="ink-layer" data-ink="cyan" opacity=".92">
+            <path d="M78 220 C82 102 180 44 294 74 C390 98 439 185 398 284 C362 372 235 390 143 330 C99 301 73 265 78 220Z" fill="url(#lab-cyan-dots)"/>
+            <path d="M115 205 C145 130 214 104 283 126 C333 142 365 188 354 235 C341 294 266 319 197 286 C141 260 103 239 115 205Z" fill="#00a6c7" opacity=".10"/>
+          </g>
+          <g class="ink-layer" data-ink="magenta" opacity=".82">
+            <path d="M222 72 C330 32 448 86 483 184 C515 275 444 365 344 369 C248 374 177 304 182 210 C185 149 192 101 222 72Z" fill="url(#lab-magenta-dots)"/>
+            <path d="M254 122 C329 91 408 135 420 207 C431 271 370 315 308 293 C248 272 211 194 254 122Z" fill="#d72c83" opacity=".12"/>
+          </g>
+          <g class="ink-layer" data-ink="yellow" opacity=".78">
+            <path d="M120 285 C100 177 181 91 276 103 C379 115 450 204 416 302 C386 388 270 404 190 357 C151 334 128 315 120 285Z" fill="url(#lab-yellow-dots)"/>
+          </g>
+          <g class="ink-layer" data-ink="black" opacity=".88">
+            <path d="M174 162 C215 107 294 102 348 137 C405 174 410 247 369 295 C324 349 238 342 191 294 C153 255 145 204 174 162Z" fill="url(#lab-black-dots)"/>
+            <path d="M242 176 C276 151 321 163 339 198 C357 233 337 271 301 281 C265 291 228 267 221 233 C216 210 224 189 242 176Z" fill="#25231f" opacity=".10"/>
+          </g>
+          <path d="M30 30h22M30 30v22M590 30h-22M590 30v22M30 400h22M30 400v-22M590 400h-22M590 400v-22" fill="none" stroke="#9c9387" stroke-width="1.5"/>
+        </svg>
+        <div class="lab-controls" role="group" aria-label="Toggle ink separations">
+          <button class="ink-toggle" type="button" data-toggle-ink="cyan" aria-pressed="true"><span class="ink-swatch" style="background:#00a6c7"></span><span data-en="Cyan" data-es="Cian">Cyan</span></button>
+          <button class="ink-toggle" type="button" data-toggle-ink="magenta" aria-pressed="true"><span class="ink-swatch" style="background:#d72c83"></span><span data-en="Magenta" data-es="Magenta">Magenta</span></button>
+          <button class="ink-toggle" type="button" data-toggle-ink="yellow" aria-pressed="true"><span class="ink-swatch" style="background:#e3b51e"></span><span data-en="Yellow" data-es="Amarillo">Yellow</span></button>
+          <button class="ink-toggle" type="button" data-toggle-ink="black" aria-pressed="true"><span class="ink-swatch" style="background:#25231f"></span><span data-en="Black" data-es="Negro">Black</span></button>
+          <button class="lab-reset" type="button" id="lab-reset" data-en="Show all inks ↗" data-es="Mostrar todas ↗">Show all inks ↗</button>
+        </div>
+        <p class="lab-status" id="lab-status" aria-live="polite" data-en="4 of 4 inks visible · Composite view" data-es="4 de 4 tintas visibles · Vista compuesta">4 of 4 inks visible · Composite view</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section bg-steel" id="problem">
     <div class="problem-layout">
         <div class="reveal">
@@ -2301,6 +2535,40 @@ window.applyLanguageImages = applyLanguageImages;
 
 applyLanguageImages();
 </script>
+
+<script>
+(function () {
+  const buttons = Array.from(document.querySelectorAll('[data-toggle-ink]'));
+  const layers = Array.from(document.querySelectorAll('[data-ink]'));
+  const status = document.getElementById('lab-status');
+  const reset = document.getElementById('lab-reset');
+  if (!buttons.length || !status || !reset) return;
+  const labels = {en:'inks visible · Composite view',es:'tintas visibles · Vista compuesta'};
+  function updateStatus() {
+    const count = buttons.filter(button => button.getAttribute('aria-pressed') === 'true').length;
+    const lang = document.documentElement.lang === 'es' ? 'es' : 'en';
+    status.textContent = count + ' ' + (lang === 'es' ? labels.es : labels.en);
+  }
+  function setInk(name, visible) {
+    const layer = layers.find(item => item.dataset.ink === name);
+    const button = buttons.find(item => item.dataset.toggleInk === name);
+    if (!layer || !button) return;
+    layer.classList.toggle('is-off', !visible);
+    button.setAttribute('aria-pressed', String(visible));
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const visible = button.getAttribute('aria-pressed') !== 'true';
+    setInk(button.dataset.toggleInk, visible);
+    updateStatus();
+  }));
+  reset.addEventListener('click', () => {
+    buttons.forEach(button => setInk(button.dataset.toggleInk, true));
+    updateStatus();
+  });
+  updateStatus();
+})();
+</script>
+
 
 </body>
 </html>
