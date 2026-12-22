@@ -1,0 +1,71 @@
+Ran verify diff stats and benchmark files for A, B, C summary
+
+Aquí tienes el resumen documentado y verificable de todo lo realizado en los **Lotes A, B (con su corrección de reloj) y C**, y al final cómo manejar las dos PCs con demo vencido para tu compilación interna.
+
+---
+
+# Resumen documentado — Lotes A, B y C (HRP)
+
+## Lote A — UX del comparador y Detectar Knockout
+**Objetivo:** eliminar controles muertos que confundían al operario, permitir ejecutar *Detectar Knockout* sin requerir imagen de referencia y alinear las leyendas y el aviso de alcance al modo real.
+
+- **Archivos modificados** ([loteA.diff](file:///C:/Users/elmer/.gemini/antigravity/brain/776dc633-57aa-4588-8368-ab0ed36ea415/scratch/loteA.diff), 201 líneas, `+45/-29`, LF puro):
+  - [index.html](file:///c:/Users/elmer/Desktop/HRP/HRP_generar_spec/HRP_generar_spec/templates/index.html)
+  - [preview.js](file:///c:/Users/elmer/Desktop/HRP/HRP_generar_spec/HRP_generar_spec/static/js/preview.js)
+  - [es.js](file:///c:/Users/elmer/Desktop/HRP/HRP_generar_spec/HRP_generar_spec/static/js/core/language/translations/es.js) y [en.js](file:///c:/Users/elmer/Desktop/HRP/HRP_generar_spec/HRP_generar_spec/static/js/core/language/translations/en.js)
+- **Cambios clave:**
+  1. Se retiraron los controles sin efecto `#edge-tolerance-num` y `#density-mode-select` (y sus claves `edgeTolerance` / `edgeToleranceTip` en desuso).
+  2. `#knockout-btn` queda habilitado apenas hay un trabajo con $\ge 2$ separaciones (`lastJobName && separationImages.length >= 2`), sin exigir cargar una imagen de referencia previa.
+  3. Leyenda del mapa y aviso de alcance diferenciados para Knockout (*Solape detectado*, *Contorno común*, *Diseño base* y clave `findings.koScopeNotice`).
+- **Verificación:** probado en Chrome headless sin referencia sobre P2 ([loteA_p2_sin_ref.png](file:///C:/Users/elmer/.gemini/antigravity/brain/776dc633-57aa-4588-8368-ab0ed36ea415/screenshots/loteA_p2_sin_ref.png)) y P1 ([loteA_p1_sin_ref.png](file:///C:/Users/elmer/.gemini/antigravity/brain/776dc633-57aa-4588-8368-ab0ed36ea415/screenshots/loteA_p1_sin_ref.png)), 0 errores de consola, 47/47 pruebas UI+knockout aprobadas y validado en vivo por ti.
+
+---
+
+## Lote B — Rendimiento interactivo del previsualizador compuesto (+ fix de `HrpClock`)
+**Objetivo:** bajar las interacciones en el previsualizador (color de tela, orden de capas, color de tinta, opacidad, visibilidad) de varios segundos (hasta >15 s en artes grandes) a milisegundos, **sin** afectar los TIFF/PDF descargables ni la inspección 1:1 a pantalla completa.
+
+- **Archivos modificados** ([loteB.diff](file:///C:/Users/elmer/.gemini/antigravity/brain/776dc633-57aa-4588-8368-ab0ed36ea415/scratch/loteB.diff), 601 líneas, `+273/-114`, LF puro):
+  - [app.py](file:///c:/Users/elmer/Desktop/HRP/HRP_generar_spec/HRP_generar_spec/app.py#L5886-L5903) (`/api/sep_image/<job_name>/<filename>`)
+  - [preview.js](file:///c:/Users/elmer/Desktop/HRP/HRP_generar_spec/HRP_generar_spec/static/js/preview.js)
+  - [rip.js](file:///c:/Users/elmer/Desktop/HRP/HRP_generar_spec/HRP_generar_spec/static/js/rip.js#L23-L120) (corrección de `HrpClock`)
+  - Pruebas nuevas: [test_sep_image_max_dim.py](file:///c:/Users/elmer/Desktop/HRP/HRP_generar_spec/HRP_generar_spec/tests/test_sep_image_max_dim.py) (5 pruebas) y prueba de cobertura ponderada en [test_composite_blend_and_base.py](file:///c:/Users/elmer/Desktop/HRP/HRP_generar_spec/HRP_generar_spec/tests/test_composite_blend_and_base.py#L285-L312).
+- **Cambios clave:**
+  1. **Downscaling opcional en preview (`?max_dim=`):** `/api/sep_image/` acepta `?max_dim=` (`64..4096`, `BILINEAR`, `Cache-Control: private, max-age=3600`). Las miniaturas usan `?max_dim=600` y el compuesto `?max_dim=1400`, mientras `openFullscreen` conserva la URL completa sin `max_dim` (1:1 real) y `/api/download/` no se tocó.
+  2. **Dimensiones físicas exactas:** el tamaño del `composite-canvas` se calcula siempre desde `separationImages[i].size` nativo (`1200×1200`), independiente de `?max_dim=`.
+  3. **Caché por capa + GPU:** `layerAlphaCache` (extrae alfa y `grayData` una sola vez) + `layerTintedCache` (tinta en GPU vía `source-in` cuando `PrintSimulation` está apagado; usa `grayData` cuando está activo), composición con `ctx.globalAlpha = layer.opacity` y eliminación de `{ willReadFrequently: true }` en `composite-canvas`.
+  4. **Eliminación de trabajo redundante:** `_coverageDirty` evita recalcular cobertura al cambiar tela/opacidad/orden; `updateSepColor()` ya no hace doble render; `changeOpacity()` actualiza `.opacity-value` in-place sin destruir el slider en el DOM; `_scheduleRender()` repinta vía `requestAnimationFrame` en la ruta cacheada; `drawLayerOnCtx()` reutiliza `grayData`.
+  5. **Cobertura ponderada por intensidad de tinta:** durante la verificación se detectó que bajar una trama dispersa a 400 px con máscara binaria hacía que *Chapter five* (`PANTONE Rubine Red C`) cayera de 90.8% a 61.9% y pasara erróneamente a `multiply`. Al ponderar `computeSpotBaseCoverage()` por intensidad real (`255 - data[q]`) con suavizado, la cobertura volvió a 91.8% y la diferencia media bajó de `4.80/255` a **`1.58/255`** (píxel de *Chapter five* idéntico `[220, 20, 60]`).
+  6. **Fix de `HrpClock` (reportado por ti en prueba en vivo):** `renderComposite()` solo llama `HrpClock.done()` si ese render arrancó el reloj (`_clockStartedForRender`), y en [rip.js](file:///c:/Users/elmer/Desktop/HRP/HRP_generar_spec/HRP_generar_spec/static/js/rip.js#L23-L120) `stop()`/`done()`/`error()` reinician `_start = 0` para que jamás aparezcan tiempos acumulados de tareas anteriores (como los `00:32`).
+- **Resultados medidos** (`mxxjd7mlwg1f5r_prueba`, 7 placas `5274×5274`, 600 DPI):
+  - Carga inicial compuesto: `5348.6 ms` → **`1660.2 ms`** (`3.2×`)
+  - Cambio color de tela: `2360.6 ms` → **`12.0 ms`** (`197×`, `0` `getImageData/putImageData`)
+  - Reordenar 1 capa: `2053.3 ms` → **`14.6 ms`** (`141×`)
+  - Cambiar 1 color de tinta: `2040.1 ms` → **`68.1 ms`** (`30×`)
+  - Cambiar opacidad: `2018.3 ms` → **`13.8 ms`** (`146×`, mismo nodo DOM del slider)
+  - Alternar visibilidad: `1656.0 ms` → **`37.7 ms`** (`44×`)
+  - `pytest` (13 suites): **98 passed, 1 skipped** (P1 expirado), **8 xfailed** (conocidos de `test_comparator_baseline.py`), 0 failed; tras el fix de reloj, 30/30 en suites UI/composite.
+
+---
+
+## Lote C — Aceleración bit-exacta de `analyze_knockout`
+**Objetivo:** acelerar el detector de knockout en `app.py` sin alterar una sola regla de negocio ni un solo píxel del mapa de salida.
+
+- **Archivos modificados** ([loteC.diff](file:///C:/Users/elmer/.gemini/antigravity/brain/776dc633-57aa-4588-8368-ab0ed36ea415/scratch/loteC.diff), 274 líneas, `+130/-48`, LF puro):
+  - [app.py](file:///c:/Users/elmer/Desktop/HRP/HRP_generar_spec/HRP_generar_spec/app.py#L6711-L7020) (solo dentro de `analyze_knockout`)
+  - Prueba nueva: [test_knockout_perf_equivalence.py](file:///c:/Users/elmer/Desktop/HRP/HRP_generar_spec/HRP_generar_spec/tests/test_knockout_perf_equivalence.py) (2 pruebas).
+- **Cambios clave:**
+  1. **Carga paralela directa de TIFF 1-bit / `L`** con `ThreadPoolExecutor` (sin `convert('L')` redundante).
+  2. **Erosión distributiva $O(N)$ en paralelo + empaquetado `uint64` + `np.bitwise_count`:** usa la identidad exacta $\operatorname{erode}(A \cap B, K) = \operatorname{erode}(A, K) \cap \operatorname{erode}(B, K)$ para erosionar cada placa activa una vez en vez de una por par, descartando pares `< min_area` en SIMD sin construir la intersección 2D.
+  3. **`_extract_connected_components` con recorte al bbox ajustado** y filtro temprano por `min_span`.
+  4. **Exclusión de marcas técnicas periféricas** reutilizando `ink_count_map` solo en las 4 franjas (sin asignar máscaras `H×W`).
+  5. **Construcción `uint8` de `error_map`** (`110` tinta / `245` fondo) eliminando arreglos `float32`.
+- **Resultados medidos y equivalencia bit a bit:**
+
+| Trabajo | Tamaño / placas | Antes | Después | Mejora | JSON exacto | `diff_map` SHA-256 |
+|---|---:|---:|---:|---:|:---:|:---:|
+| `mxxjd7mlwg1f5r_prueba` | `5274×5274`, 7 placas | 7138.9 ms | **2608.6 ms** | **2.74×** | Sí | Idéntico |
+| `mxxgu5mbykys0g_6454_Convertido` | `7150×10750`, 3 placas | 9501.5 ms | **5742.0 ms** | **1.65×** | Sí | Idéntico |
+| `p2_seeded_error` | `2400×2216`, 8 placas | 2022.1 ms | **490.4 ms** | **4.12×** | Sí | Idéntico |
+| `synth_13_plates` | `2000×2000`, 13 placas (78 pares) | 3969.8 ms | **932.8 ms** | **4.26×** | Sí | Idéntico |
+
+- **`pytest` (10 suites):** **77 passed, 1 skipped** (P1), **8 xfailed**, 0 failed.
