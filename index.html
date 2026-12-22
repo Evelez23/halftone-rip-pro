@@ -1154,6 +1154,7 @@ body { background:var(--carbon); color:var(--chalk); }
 }
 .hero-vignette { background:linear-gradient(90deg,#171714 0%,rgba(23,23,20,.97) 36%,rgba(23,23,20,.42) 72%,rgba(23,23,20,.08) 100%); }
 .hero-content {
+  color:#f7f4ed;
   text-align:left;
   width:min(1280px,100%);
   max-width:1280px;
@@ -2566,6 +2567,9 @@ applyLanguageImages();
     updateStatus();
   });
   updateStatus();
+  if (window.MutationObserver) {
+    new MutationObserver(updateStatus).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  }
 })();
 </script>
 
