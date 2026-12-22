@@ -540,9 +540,11 @@
         }
         .lab-plate {
             position: absolute; inset: 0; display: block; width: 100%; height: 100%;
-            object-fit: contain; mix-blend-mode: normal;
+            object-fit: contain; mix-blend-mode: multiply;
             transition: opacity .25s ease;
         }
+        .lab-plate[data-ink="underbase"],
+        .lab-plate[data-ink="highlight"] { mix-blend-mode: normal; }
         .lab-plate[data-ink="underbase"] { filter: url(#plate-underbase); }
         .lab-plate[data-ink="cyan"] { filter: url(#plate-cyan); }
         .lab-plate[data-ink="magenta"] { filter: url(#plate-magenta); }
@@ -1282,12 +1284,13 @@
         </div>
         <svg class="lab-filter-defs" aria-hidden="true" width="0" height="0" focusable="false" style="position:absolute;overflow:hidden">
           <defs>
-            <filter id="plate-underbase" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.203429 -0.684348 -0.069085 0 0.956863 -0.200928 -0.675934 -0.068236 0 0.945098 -0.195092 -0.656301 -0.066254 0 0.917647 -0.2126 -0.7152 -0.0722 0 1"/></filter>
-            <filter id="plate-cyan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0 -0.138398 -0.465581 -0.047001 0 0.650980 -0.165911 -0.558136 -0.056344 0 0.780392 -0.2126 -0.7152 -0.0722 0 1"/></filter>
-            <filter id="plate-magenta" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.179251 -0.603012 -0.060875 0 0.843137 -0.036684 -0.123407 -0.012458 0 0.172549 -0.109218 -0.367416 -0.037091 0 0.513725 -0.2126 -0.7152 -0.0722 0 1"/></filter>
-            <filter id="plate-yellow" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.189256 -0.636668 -0.064272 0 0.890196 -0.150904 -0.507652 -0.051248 0 0.709804 -0.025012 -0.084141 -0.008494 0 0.117647 -0.2126 -0.7152 -0.0722 0 1"/></filter>
-            <filter id="plate-black" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.013340 -0.044875 -0.004530 0 0.062745 -0.013340 -0.044875 -0.004530 0 0.062745 -0.013340 -0.044875 -0.004530 0 0.062745 -0.2126 -0.7152 -0.0722 0 1"/></filter>
-            <filter id="plate-highlight" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.2126 -0.7152 -0.0722 0 1 -0.2126 -0.7152 -0.0722 0 1 -0.2126 -0.7152 -0.0722 0 1 -0.2126 -0.7152 -0.0722 0 1"/></filter>
+            <!-- Convert grayscale plate coverage into ink opacity: white paper becomes transparent; black dots become solid ink. -->
+            <filter id="plate-underbase" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.96 0 0 0 0 0.95 0 0 0 0 0.92 0 0 0 0 0 0 0 0 1 -0.2126 -0.7152 -0.0722 0 1"/></filter>
+            <filter id="plate-cyan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0 0.651 0 0 0 0 0.78 0 0 0 0 0 0 0 0 1 -0.2126 -0.7152 -0.0722 0 1"/></filter>
+            <filter id="plate-magenta" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.843 0 0 0 0 0.173 0 0 0 0 0.514 0 0 0 0 0 0 0 0 1 -0.2126 -0.7152 -0.0722 0 1"/></filter>
+            <filter id="plate-yellow" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.89 0 0 0 0 0.71 0 0 0 0 0.118 0 0 0 0 0 0 0 0 1 -0.2126 -0.7152 -0.0722 0 1"/></filter>
+            <filter id="plate-black" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.063 0 0 0 0 0.063 0 0 0 0 0.063 0 0 0 0 0 0 0 0 1 -0.2126 -0.7152 -0.0722 0 1"/></filter>
+            <filter id="plate-highlight" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.96 0 0 0 0 0.95 0 0 0 0 0.92 0 0 0 0 0 0 0 0 1 -0.2126 -0.7152 -0.0722 0 1"/></filter>
           </defs>
         </svg>
         <div class="lab-plate-stack" id="lab-plate-stack" role="img" aria-label="Six real grayscale separation plates from the One Love screen-printing job, aligned at their original proportions">
