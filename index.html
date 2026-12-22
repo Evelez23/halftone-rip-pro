@@ -1058,7 +1058,76 @@
             *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
             html { scroll-behavior: auto; }
         }
-    </style>
+    
+        /* ── HRF companion utility ── */
+        .hrf-section {
+            position: relative; overflow: hidden;
+            padding: clamp(84px, 10vw, 140px) clamp(22px, 5vw, 72px);
+            background: #111114; border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+        .hrf-inner {
+            max-width: 1320px; margin: 0 auto;
+            display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+            align-items: center; gap: clamp(42px, 8vw, 110px);
+        }
+        .hrf-brand-panel {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: min(100%, 340px); min-height: 76px; padding: 17px 22px;
+            margin: 0 0 34px; background: #f5f3ee; border-radius: 2px;
+        }
+        .hrf-brand-panel img { display: block; width: 100%; height: auto; max-height: 54px; object-fit: contain; }
+        .hrf-copy .section-h2 { max-width: 660px; margin-bottom: 22px; }
+        .hrf-copy .section-desc { max-width: 610px; }
+        .hrf-facts {
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px; margin-top: 34px; border-top: 1px solid var(--line-strong);
+            border-bottom: 1px solid var(--line-strong); padding: 18px 0;
+        }
+        .hrf-facts div { display: flex; flex-direction: column; gap: 5px; }
+        .hrf-facts strong { font: 800 1.05rem var(--font-display); color: var(--safety); text-transform: uppercase; }
+        .hrf-facts span { font: 500 .54rem/1.5 var(--font-mono); color: var(--smoke); text-transform: uppercase; letter-spacing: .08em; }
+        .hrf-note {
+            max-width: 610px; margin-top: 20px; color: var(--deep-smoke);
+            font-size: .72rem; line-height: 1.7;
+        }
+        .hrf-visual {
+            min-height: 390px; position: relative; display: flex;
+            align-items: center; justify-content: center;
+            background:
+                radial-gradient(circle at 50% 48%, rgba(255,92,28,.10), transparent 48%),
+                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+            background-size: auto, 34px 34px, 34px 34px;
+            border: 1px solid var(--line-strong);
+        }
+        .hrf-sheet {
+            position: absolute; width: min(48%, 220px); height: 245px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            padding: 20px; border: 1px solid rgba(255,255,255,.18);
+            background: #1b1b1f; box-shadow: 0 22px 60px rgba(0,0,0,.32);
+        }
+        .hrf-sheet span { font: 600 .53rem var(--font-mono); color: var(--smoke); letter-spacing: .12em; }
+        .hrf-sheet b { font: 900 clamp(3rem, 6vw, 5rem)/.9 var(--font-display); letter-spacing: -.04em; }
+        .hrf-sheet-back { left: 9%; top: 13%; transform: rotate(-8deg); color: #f4f1ea; }
+        .hrf-sheet-back b { color: #55a8cf; }
+        .hrf-sheet-front { right: 9%; bottom: 12%; transform: rotate(7deg); background: #f5f3ee; color: #151518; border-color: transparent; }
+        .hrf-sheet-front span { color: #6b675f; }
+        .hrf-sheet-front b { color: #e45b24; }
+        .hrf-convert { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%,-50%); font: 500 2.5rem var(--font-mono); color: var(--safety); text-shadow: 0 3px 16px #000; }
+        .hrf-visual-caption { position: absolute; bottom: 18px; left: 20px; font: 600 .52rem var(--font-mono); color: var(--deep-smoke); letter-spacing: .16em; }
+        @media (max-width: 760px) {
+            .hrf-inner { grid-template-columns: 1fr; gap: 38px; }
+            .hrf-visual { min-height: 310px; }
+            .hrf-sheet { height: 205px; width: 43%; }
+            .hrf-facts { gap: 8px; }
+            .hrf-facts strong { font-size: .9rem; }
+            .hrf-facts span { font-size: .48rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hrf-sheet { transform: none; }
+        }
+</style>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230a0a0a%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27 fill=%27%23ff5c1c%27/%3E%3C/svg%3E">
 <base target="_blank">
 </head>
@@ -1087,6 +1156,7 @@
             <a href="#knowledge" class="nav-link" data-en="Color Library" data-es="Biblioteca de Colores">Color Library</a>
             <a href="#workflow" class="nav-link" data-en="How It Works" data-es="Cómo Funciona">How It Works</a>
             <a href="#features" class="nav-link" data-en="Shop Tools" data-es="Herramientas">Shop Tools</a>
+            <a href="#hrf" class="nav-link" data-en="Free Utility · HRF" data-es="Utilidad Gratis · HRF">Free Utility · HRF</a>
             <a href="#pricing" class="nav-link" data-en="Pricing" data-es="Precio">Pricing</a>
             <a href="#specs" class="nav-link" data-en="Requirements" data-es="Requisitos">Requirements</a>
             <a href="#trust" class="nav-link" data-en="Your Control" data-es="Tu Control">Your Control</a>
@@ -1922,6 +1992,31 @@
     </div>
 </section>
 
+<section class="hrf-section" id="hrf" aria-labelledby="hrf-title">
+    <div class="hrf-inner">
+        <div class="hrf-copy reveal">
+            <div class="eyebrow" data-en="A Free Companion Utility" data-es="Una Utilidad Complementaria Gratuita">A Free Companion Utility</div>
+            <div class="hrf-brand-panel">
+                <img src="logos/LOGO%20HRf-01.svg" alt="HRF — Halftone RIP File logo">
+            </div>
+            <h2 class="section-h2" id="hrf-title" data-en="A simpler route from PostScript to PDF." data-es="Una ruta sencilla de PostScript a PDF.">A simpler route from PostScript to PDF.</h2>
+            <p class="section-desc" data-en="HRF is a small, independent Windows utility that converts PostScript (.ps) files into PDF using the Ghostscript engine. It is designed for a focused task: making PostScript files easier to handle in everyday prepress workflows." data-es="HRF es una utilidad independiente para Windows que convierte archivos PostScript (.ps) a PDF mediante el motor Ghostscript. Está diseñada para una tarea concreta: facilitar el manejo de archivos PostScript en los flujos diarios de preprensa.">HRF is a small, independent Windows utility that converts PostScript (.ps) files into PDF using the Ghostscript engine. It is designed for a focused task: making PostScript files easier to handle in everyday prepress workflows.</p>
+            <div class="hrf-facts">
+                <div><strong data-en="Free" data-es="Gratis">Free</strong><span data-en="No activation" data-es="Sin activación">No activation</span></div>
+                <div><strong data-en="Standalone" data-es="Independiente">Standalone</strong><span data-en="Separate from HRP" data-es="Separada de HRP">Separate from HRP</span></div>
+                <div><strong data-en="Offline" data-es="Sin conexión">Offline</strong><span data-en="No internet required" data-es="No requiere internet">No internet required</span></div>
+            </div>
+            <p class="hrf-note" data-en="HRF is a separate free utility, not a trial edition or a paid feature of Halftone RIP Pro. Distribution details will be published when its release package is ready." data-es="HRF es una utilidad gratuita e independiente; no es una edición de prueba ni una función de pago de Halftone RIP Pro. Los detalles de distribución se publicarán cuando el paquete de lanzamiento esté listo.">HRF is a separate free utility, not a trial edition or a paid feature of Halftone RIP Pro. Distribution details will be published when its release package is ready.</p>
+        </div>
+        <div class="hrf-visual reveal reveal-d2" aria-hidden="true">
+            <div class="hrf-sheet hrf-sheet-back"><span>POSTSCRIPT</span><b>.PS</b></div>
+            <div class="hrf-convert">→</div>
+            <div class="hrf-sheet hrf-sheet-front"><span>DOCUMENT</span><b>PDF</b></div>
+            <div class="hrf-visual-caption" data-en="ONE JOB. ONE CLEAR OUTPUT." data-es="UNA TAREA. UN RESULTADO CLARO.">ONE JOB. ONE CLEAR OUTPUT.</div>
+        </div>
+    </div>
+</section>
+
 <section class="section alt" id="pricing">
     <div class="reveal" style="text-align:center;">
         <div class="eyebrow center" data-en="Pricing" data-es="Precio">Pricing</div>
@@ -2000,6 +2095,7 @@
                 <div class="footer-nav-col">
                     <h5 data-en="Product" data-es="Producto">Product</h5>
                     <a href="#features" data-en="Shop Tools" data-es="Herramientas">Shop Tools</a>
+                    <a href="#hrf" data-en="Free Utility · HRF" data-es="Utilidad Gratis · HRF">Free Utility · HRF</a>
                     <a href="#specs" data-en="Specifications" data-es="Requisitos">Specifications</a>
                     <a href="#roadmap" data-en="Roadmap" data-es="Roadmap">Roadmap</a>
                 </div>
