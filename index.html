@@ -182,12 +182,17 @@
             border: 1px solid var(--line-strong); border-radius: 100px;
             overflow: hidden; font: 600 .58rem var(--font-mono); letter-spacing: .1em;
         }
-        .lang-toggle span {
+        .lang-toggle button {
+            appearance: none; border: 0; background: transparent;
             padding: 7px 14px; color: var(--deep-smoke);
-            transition: all .3s; cursor: pointer;
+            font: inherit; letter-spacing: inherit; cursor: pointer;
+            transition: all .3s;
         }
-        .lang-toggle span.active { background: var(--ember); color: #000; }
-        .lang-toggle span:not(.active):hover { color: var(--ink); }
+        .lang-toggle button.active { background: var(--ember); color: #000; }
+        .lang-toggle button:not(.active):hover { color: var(--ink); }
+        :where(a, button, [role="button"], .gallery-item):focus-visible {
+            outline: 2px solid var(--safety); outline-offset: 4px;
+        }
         .nav-cta {
             font: 700 .58rem var(--font-mono);
             text-transform: uppercase; letter-spacing: .12em;
@@ -1172,9 +1177,9 @@
             <a href="#specs" class="nav-link" data-en="Requirements" data-es="Requisitos">Requirements</a>
             <a href="#trust" class="nav-link" data-en="Your Control" data-es="Tu Control">Your Control</a>
         </div>
-        <div class="lang-toggle">
-            <span class="active" data-lang="en" role="button" tabindex="0">EN</span>
-            <span data-lang="es" role="button" tabindex="0">ES</span>
+        <div class="lang-toggle" role="group" aria-label="Choose language">
+            <button class="active" type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+            <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
         </div>
         <a href="#pricing" class="nav-cta" data-en="Try Free 30 Days" data-es="Prueba Gratis 30 Días">Try Free 30 Days</a>
     </div>
@@ -2181,7 +2186,7 @@
     });
     document.addEventListener('mouseover', function (e) {
         const view = e.target.closest('.gallery-item, .img-frame.image-zoomable');
-        const link = e.target.closest('a, button, [role="button"], .lang-toggle span');
+        const link = e.target.closest('a, button, [role="button"], .lang-toggle button');
         ring.classList.toggle('is-view', !!view);
         ring.classList.toggle('is-hover', !!link && !view);
     });
@@ -2372,12 +2377,16 @@ if (window.matchMedia('(hover:hover)').matches) {
 
 // ══════════════ LANGUAGE TOGGLE ══════════════
 const langToggle = document.querySelector('.lang-toggle');
-const langSpans = langToggle.querySelectorAll('span');
+const langSpans = langToggle.querySelectorAll('button[data-lang]');
 let currentLang = 'en';
 
 var setLanguage = function (lang) {
     currentLang = lang;
-    langSpans.forEach(function (s) { s.classList.toggle('active', s.dataset.lang === lang); });
+    langSpans.forEach(function (s) {
+        const active = s.dataset.lang === lang;
+        s.classList.toggle('active', active);
+        s.setAttribute('aria-pressed', String(active));
+    });
     document.querySelectorAll('[data-en][data-es]').forEach(function (el) {
         const text = el.getAttribute('data-' + lang);
         if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = text;
@@ -2498,20 +2507,13 @@ function applyLanguageImages() {
         el.setAttribute('tabindex', '0');
         el.setAttribute('role', 'button');
         el.setAttribute('aria-label', 'Open larger image: ' + img.alt);
-        const showImage = function () { openLightbox(img.currentSrc || img.src, img.alt); };
-        el.ondblclick = showImage;
-        el.ontouchend = function (e) {
-            const now = Date.now();
-            if (el._lastImageTap && now - el._lastImageTap < 360) {
-                e.preventDefault();
-                el._lastImageTap = 0;
-                showImage();
-            } else { el._lastImageTap = now; }
-        };
+        el.setAttribute('aria-haspopup', 'dialog');
+        const showImage = function () { openLightbox(img.currentSrc || img.src, img.alt, el); };
+        el.onclick = showImage;
         el.onkeydown = function (e) {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                openLightbox(img.currentSrc || img.src, img.alt);
+                showImage();
             }
         };
     });
@@ -2523,6 +2525,7 @@ lightbox.className = 'image-lightbox';
 lightbox.setAttribute('role', 'dialog');
 lightbox.setAttribute('aria-modal', 'true');
 lightbox.setAttribute('aria-label', 'Image viewer');
+lightbox.setAttribute('tabindex', '-1');
 lightbox.innerHTML =
     '<div class="lightbox-toolbar">' +
     '  <button class="lightbox-btn" type="button" data-zoom="out" aria-label="Zoom out">−</button>' +
@@ -2538,13 +2541,23 @@ const lightboxStage = lightbox.querySelector('.lightbox-stage');
 let zoom = 1, panX = 0, panY = 0, dragging = false, pointerX = 0, pointerY = 0;
 function paintZoom() { lightboxImage.style.transform = 'translate(' + panX + 'px,' + panY + 'px) scale(' + zoom + ')'; }
 function resetZoom() { zoom = 1; panX = 0; panY = 0; paintZoom(); }
-function closeLightbox() { lightbox.classList.remove('is-open'); document.body.style.overflow = ''; resetZoom(); }
-function openLightbox(src, alt) {
+let lightboxReturnFocus = null;
+function closeLightbox() {
+    if (!lightbox.classList.contains('is-open')) return;
+    lightbox.classList.remove('is-open');
+    document.body.style.overflow = '';
+    resetZoom();
+    if (lightboxReturnFocus && typeof lightboxReturnFocus.focus === 'function') lightboxReturnFocus.focus();
+    lightboxReturnFocus = null;
+}
+function openLightbox(src, alt, trigger) {
+    lightboxReturnFocus = trigger || document.activeElement;
     lightboxImage.src = src;
     lightboxImage.alt = alt || 'HRP screenshot';
     resetZoom();
     lightbox.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    lightbox.querySelector('.lightbox-close').focus();
 }
 lightbox.querySelector('[data-zoom="in"]').addEventListener('click', function () { zoom = Math.min(zoom + 0.35, 4); paintZoom(); });
 lightbox.querySelector('[data-zoom="out"]').addEventListener('click', function () { zoom = Math.max(zoom - 0.35, 1); if (zoom === 1) { panX = 0; panY = 0; } paintZoom(); });
@@ -2553,9 +2566,20 @@ lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbo
 lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
 document.addEventListener('keydown', function (e) {
     if (!lightbox.classList.contains('is-open')) return;
-    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); return; }
     if (e.key === '+' || e.key === '=') { zoom = Math.min(zoom + 0.35, 4); paintZoom(); }
     if (e.key === '-') { zoom = Math.max(zoom - 0.35, 1); paintZoom(); }
+    if (e.key === 'Tab') {
+        const focusable = Array.from(lightbox.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'))
+            .filter(function (el) { return el.getClientRects().length > 0; });
+        if (!focusable.length) { e.preventDefault(); lightbox.focus(); return; }
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !lightbox.contains(document.activeElement))) {
+            e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !lightbox.contains(document.activeElement))) {
+            e.preventDefault(); first.focus();
+        }
+    }
 });
 lightboxStage.addEventListener('wheel', function (e) {
     e.preventDefault();
