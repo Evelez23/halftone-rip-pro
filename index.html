@@ -595,6 +595,7 @@
         .lab-magnifier.is-active { display:block; }
         .lab-magnifier-content { position:absolute; top:0; left:0; transform-origin:top left; }
         .lab-magnifier-content img { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; }
+        .lab-magnifier-content .lab-magnifier-tile { inset:auto; max-width:none; object-fit:fill; }
         .lab-magnifier-crosshair {
             position:absolute; inset:50% auto auto 50%; width:18px; height:18px;
             transform:translate(-50%,-50%); border:1px solid rgba(255,255,255,.75);
@@ -1346,12 +1347,12 @@
           </defs>
         </svg>
         <div class="lab-plate-stack" id="lab-plate-stack" role="img" aria-label="Six real grayscale separation plates from the One Love screen-printing job, aligned at their original proportions">
-          <img class="ink-layer lab-plate" data-ink="underbase" src="imagenes/one%20love/originales/1_base.png" alt="Underbase plate" loading="lazy" decoding="async">
-          <img class="ink-layer lab-plate" data-ink="cyan" src="imagenes/one%20love/originales/2_cian.png" alt="Cyan separation plate" loading="lazy" decoding="async">
-          <img class="ink-layer lab-plate" data-ink="magenta" src="imagenes/one%20love/originales/3_magenta.png" alt="Magenta separation plate" loading="lazy" decoding="async">
-          <img class="ink-layer lab-plate" data-ink="yellow" src="imagenes/one%20love/originales/4_amarillo.png" alt="Yellow separation plate" loading="lazy" decoding="async">
-          <img class="ink-layer lab-plate" data-ink="black" src="imagenes/one%20love/originales/5_negro.png" alt="Black separation plate" loading="lazy" decoding="async">
-          <img class="ink-layer lab-plate" data-ink="highlight" src="imagenes/one%20love/originales/6-_white.png" alt="Highlight white plate" loading="lazy" decoding="async">
+          <img class="ink-layer lab-plate" data-ink="underbase" src="imagenes/one%20love/preview/1_base.webp" data-tile-base="imagenes/one%20love/tiles/1_base/" data-source-width="5577" data-source-height="7632" data-tile-size="1024" alt="Underbase plate" loading="lazy" decoding="async">
+          <img class="ink-layer lab-plate" data-ink="cyan" src="imagenes/one%20love/preview/2_cian.webp" data-tile-base="imagenes/one%20love/tiles/2_cian/" data-source-width="5577" data-source-height="7632" data-tile-size="1024" alt="Cyan separation plate" loading="lazy" decoding="async">
+          <img class="ink-layer lab-plate" data-ink="magenta" src="imagenes/one%20love/preview/3_magenta.webp" data-tile-base="imagenes/one%20love/tiles/3_magenta/" data-source-width="5577" data-source-height="7632" data-tile-size="1024" alt="Magenta separation plate" loading="lazy" decoding="async">
+          <img class="ink-layer lab-plate" data-ink="yellow" src="imagenes/one%20love/preview/4_amarillo.webp" data-tile-base="imagenes/one%20love/tiles/4_amarillo/" data-source-width="5577" data-source-height="7632" data-tile-size="1024" alt="Yellow separation plate" loading="lazy" decoding="async">
+          <img class="ink-layer lab-plate" data-ink="black" src="imagenes/one%20love/preview/5_negro.webp" data-tile-base="imagenes/one%20love/tiles/5_negro/" data-source-width="5577" data-source-height="7632" data-tile-size="1024" alt="Black separation plate" loading="lazy" decoding="async">
+          <img class="ink-layer lab-plate" data-ink="highlight" src="imagenes/one%20love/preview/6-_white.webp" data-tile-base="imagenes/one%20love/tiles/6-_white/" data-source-width="5577" data-source-height="7632" data-tile-size="1024" alt="Highlight white plate" loading="lazy" decoding="async">
           <div class="lab-magnifier" id="lab-magnifier" aria-hidden="true">
             <div class="lab-magnifier-content" id="lab-magnifier-content"></div>
             <span class="lab-magnifier-crosshair"></span>
@@ -2706,7 +2707,7 @@ applyLanguageImages();
     updateStatus();
 })();
 
-// ══════════════ HALFTONE DETAIL LOUPE ══════════════
+// ══════════════ HALFTONE DETAIL LOUPE — ON-DEMAND ORIGINAL-RESOLUTION TILES ══════════════
 (function () {
     const stage = document.getElementById('lab-plate-stack');
     const lens = document.getElementById('lab-magnifier');
@@ -2716,32 +2717,102 @@ applyLanguageImages();
     if (!stage || !lens || !content || !toggle || !zoomButtons.length) return;
 
     const originals = Array.from(stage.querySelectorAll('.lab-plate'));
-    const clones = originals.map(function (img) {
-        const clone = img.cloneNode(true);
-        clone.removeAttribute('id');
-        clone.alt = '';
-        clone.setAttribute('aria-hidden', 'true');
-        content.appendChild(clone);
-        return clone;
-    });
+    if (!originals.length || originals.some(function (img) { return !img.dataset.tileBase; })) return;
+
     const lensSize = 190;
+    const maxCachedTiles = 72;
     let magnification = 2;
     let active = false;
     let lastPoint = null;
+    let renderFrame = 0;
+    let pendingPoint = null;
     const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    const tileCache = new Map();
+    const tileSize = Number(originals[0].dataset.tileSize) || 1024;
 
-    function syncPlates() {
-        originals.forEach(function (img, index) {
-            clones[index].classList.toggle('is-off', img.classList.contains('is-off'));
-        });
+    function getTile(url, ink, left, top, width, height) {
+        let tile = tileCache.get(url);
+        if (!tile) {
+            tile = document.createElement('img');
+            tile.className = 'lab-plate lab-magnifier-tile';
+            tile.dataset.ink = ink;
+            tile.alt = '';
+            tile.setAttribute('aria-hidden', 'true');
+            tile.decoding = 'async';
+            tile.loading = 'eager';
+            tile.src = url;
+            tileCache.set(url, tile);
+        }
+        tile.style.left = left + 'px';
+        tile.style.top = top + 'px';
+        tile.style.width = width + 'px';
+        tile.style.height = height + 'px';
+        tile.style.display = 'block';
+        return tile;
     }
+
+    function trimCache() {
+        if (tileCache.size <= maxCachedTiles) return;
+        const attached = new Set(Array.from(content.children));
+        for (const [url, tile] of tileCache) {
+            if (!attached.has(tile)) {
+                tileCache.delete(url);
+                if (tileCache.size <= maxCachedTiles) break;
+            }
+        }
+    }
+
+    function renderTiles(x, y, rect, size, scale) {
+        const sourceX = x / rect.width * 5577;
+        const sourceY = y / rect.height * 7632;
+        const sourceViewWidth = size / scale;
+        const sourceViewHeight = size / scale;
+        const leftPixel = Math.max(0, sourceX - sourceViewWidth / 2);
+        const topPixel = Math.max(0, sourceY - sourceViewHeight / 2);
+        const rightPixel = Math.min(5577, sourceX + sourceViewWidth / 2);
+        const bottomPixel = Math.min(7632, sourceY + sourceViewHeight / 2);
+        const minTileX = Math.max(0, Math.floor(leftPixel / tileSize));
+        const minTileY = Math.max(0, Math.floor(topPixel / tileSize));
+        const maxTileX = Math.min(Math.ceil(5577 / tileSize) - 1, Math.floor(Math.max(0, rightPixel - 1) / tileSize));
+        const maxTileY = Math.min(Math.ceil(7632 / tileSize) - 1, Math.floor(Math.max(0, bottomPixel - 1) / tileSize));
+        const fragment = document.createDocumentFragment();
+
+        originals.forEach(function (plate) {
+            if (plate.classList.contains('is-off')) return;
+            const base = plate.dataset.tileBase;
+            const ink = plate.dataset.ink;
+            for (let ty = minTileY; ty <= maxTileY; ty++) {
+                for (let tx = minTileX; tx <= maxTileX; tx++) {
+                    const px = tx * tileSize;
+                    const py = ty * tileSize;
+                    const pixelWidth = Math.min(tileSize, 5577 - px);
+                    const pixelHeight = Math.min(tileSize, 7632 - py);
+                    const url = base + tx + '_' + ty + '.png';
+                    const tile = getTile(
+                        url, ink,
+                        px * scale,
+                        py * scale,
+                        pixelWidth * scale,
+                        pixelHeight * scale
+                    );
+                    fragment.appendChild(tile);
+                }
+            }
+        });
+        content.replaceChildren(fragment);
+        trimCache();
+    }
+
     function positionLens(clientX, clientY) {
         const rect = stage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
         const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
         const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
         const size = Math.min(lensSize, rect.width, rect.height);
         const lensX = Math.max(0, Math.min(rect.width - size, x - size / 2));
         const lensY = Math.max(0, Math.min(rect.height - size, y - size / 2));
+        const scale = rect.width / 5577 * magnification;
+
         lens.style.width = size + 'px';
         lens.style.height = size + 'px';
         lens.style.left = lensX + 'px';
@@ -2750,9 +2821,19 @@ applyLanguageImages();
         content.style.height = (rect.height * magnification) + 'px';
         content.style.left = (size / 2 - x * magnification) + 'px';
         content.style.top = (size / 2 - y * magnification) + 'px';
-        syncPlates();
+        renderTiles(x, y, rect, size, scale);
         lens.classList.add('is-active');
     }
+
+    function queuePosition(clientX, clientY) {
+        pendingPoint = { x: clientX, y: clientY };
+        if (renderFrame) return;
+        renderFrame = requestAnimationFrame(function () {
+            renderFrame = 0;
+            if (pendingPoint) positionLens(pendingPoint.x, pendingPoint.y);
+        });
+    }
+
     function setActive(value) {
         active = value;
         toggle.setAttribute('aria-pressed', String(active));
@@ -2760,44 +2841,54 @@ applyLanguageImages();
         toggle.textContent = active
             ? (lang === 'es' ? 'Desactivar lupa' : 'Disable loupe')
             : (lang === 'es' ? 'Activar lupa' : 'Enable loupe');
-        if (!active) lens.classList.remove('is-active');
-        else if (lastPoint) positionLens(lastPoint.x, lastPoint.y);
+        if (!active) {
+            lens.classList.remove('is-active');
+            content.replaceChildren();
+        } else if (lastPoint) {
+            queuePosition(lastPoint.x, lastPoint.y);
+        }
     }
+
     stage.addEventListener('pointerenter', function (e) {
         if (!finePointer) return;
         active = true;
-        lastPoint = { x:e.clientX, y:e.clientY };
-        positionLens(e.clientX, e.clientY);
+        lastPoint = { x: e.clientX, y: e.clientY };
+        queuePosition(e.clientX, e.clientY);
     });
     stage.addEventListener('pointermove', function (e) {
-        lastPoint = { x:e.clientX, y:e.clientY };
-        if (finePointer || active) positionLens(e.clientX, e.clientY);
+        lastPoint = { x: e.clientX, y: e.clientY };
+        if (finePointer || active) queuePosition(e.clientX, e.clientY);
     });
     stage.addEventListener('pointerleave', function () {
-        if (finePointer) lens.classList.remove('is-active');
+        if (finePointer) {
+            lens.classList.remove('is-active');
+            content.replaceChildren();
+        }
     });
     toggle.addEventListener('click', function () { setActive(!active); });
     stage.addEventListener('pointerdown', function (e) {
         if (!finePointer && active) {
-            lastPoint = { x:e.clientX, y:e.clientY };
-            positionLens(e.clientX, e.clientY);
+            lastPoint = { x: e.clientX, y: e.clientY };
+            queuePosition(e.clientX, e.clientY);
         }
     });
     zoomButtons.forEach(function (button) {
         button.addEventListener('click', function () {
             magnification = Number(button.dataset.labZoom) || 2;
             zoomButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
-            if (lastPoint && (finePointer || active)) positionLens(lastPoint.x, lastPoint.y);
+            if (lastPoint && (finePointer || active)) queuePosition(lastPoint.x, lastPoint.y);
         });
     });
-    const plateObserver = new MutationObserver(syncPlates);
+    const plateObserver = new MutationObserver(function () {
+        if (lastPoint && (finePointer || active)) queuePosition(lastPoint.x, lastPoint.y);
+    });
     originals.forEach(function (img) {
-        plateObserver.observe(img, { attributes:true, attributeFilter:['class'] });
+        plateObserver.observe(img, { attributes: true, attributeFilter: ['class'] });
     });
     window.addEventListener('resize', function () {
-        if (lastPoint && lens.classList.contains('is-active')) positionLens(lastPoint.x, lastPoint.y);
+        if (lastPoint && lens.classList.contains('is-active')) queuePosition(lastPoint.x, lastPoint.y);
     });
-})();
+})(););
 </script>
 
 </body>
