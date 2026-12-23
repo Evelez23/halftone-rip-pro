@@ -496,6 +496,19 @@
             padding: 0 26px 20px; color: var(--deep-smoke);
             font: 500 .56rem/1.6 var(--font-mono); letter-spacing: .04em;
         }
+        /* Desktop hero hierarchy: let the HRP mark lead, keep the slogan secondary. */
+        @media (min-width: 821px) {
+            .hero-brand-tagline {
+                font-size: clamp(1.8rem, 4vw, 3.6rem);
+                margin-bottom: 16px;
+            }
+            .hero-brand-logo {
+                width: min(82vw, 560px);
+                max-height: 155px;
+                margin-bottom: 22px;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .terminal-body .t-line { animation: none; opacity: 1; }
         }
