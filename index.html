@@ -2728,6 +2728,7 @@ applyLanguageImages();
     let pendingPoint = null;
     const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
     const tileCache = new Map();
+    let lastTileSignature = '';
     const tileSize = Number(originals[0].dataset.tileSize) || 1024;
 
     function getTile(url, ink, left, top, width, height) {
@@ -2775,9 +2776,13 @@ applyLanguageImages();
         const minTileY = Math.max(0, Math.floor(topPixel / tileSize));
         const maxTileX = Math.min(Math.ceil(5577 / tileSize) - 1, Math.floor(Math.max(0, rightPixel - 1) / tileSize));
         const maxTileY = Math.min(Math.ceil(7632 / tileSize) - 1, Math.floor(Math.max(0, bottomPixel - 1) / tileSize));
+        const visiblePlates = originals.filter(function (plate) { return !plate.classList.contains('is-off'); });
+        const signature = visiblePlates.map(function (plate) { return plate.dataset.ink; }).join(',') + '|' + minTileX + ',' + minTileY + ',' + maxTileX + ',' + maxTileY;
+        if (signature === lastTileSignature) return;
+        lastTileSignature = signature;
         const fragment = document.createDocumentFragment();
 
-        originals.forEach(function (plate) {
+        visiblePlates.forEach(function (plate) {
             if (plate.classList.contains('is-off')) return;
             const base = plate.dataset.tileBase;
             const ink = plate.dataset.ink;
@@ -2888,7 +2893,7 @@ applyLanguageImages();
     window.addEventListener('resize', function () {
         if (lastPoint && lens.classList.contains('is-active')) queuePosition(lastPoint.x, lastPoint.y);
     });
-})(););
+})();
 </script>
 
 </body>
