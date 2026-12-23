@@ -1,7 +1,22 @@
-# Tiles de inspección
+# Tiles de inspección One Love
 
-Esta carpeta queda reservada para los mosaicos de alta resolución que alimentarán la lupa.
+Los mosaicos alimentan la lupa de inspección a resolución original. No se generan desde los WebP.
 
-Todavía no contiene tiles. Se generarán desde los PNG originales, conservando el nivel máximo de resolución sin interpolación. No generar los tiles desde los WebP de preview.
+## Generar localmente
 
-Estructura prevista: una subcarpeta por placa y niveles de zoom. La integración con la lupa se hará después de generar y validar los mosaicos.
+Desde la raíz del repositorio:
+
+```bash
+python -m pip install Pillow
+python scripts/build_one_love_assets.py
+```
+
+El script lee los seis PNG maestros de `originales/`, crea previews WebP de hasta 1400 px en `preview/` y genera tiles PNG de 1024 × 1024 (los bordes pueden ser menores) en una carpeta por placa. El nivel de tiles conserva los píxeles fuente sin remuestreo.
+
+Después de ejecutar el script, sube los archivos generados de `preview/` y `tiles/` a la rama `web/zivah-site-revision`. El generador también crea `tiles/manifest.json`.
+
+## Convención de nombres
+
+Cada tile usa `x_y.png`, con coordenadas de columna y fila empezando en cero. La lupa solicita únicamente los tiles que cubren el área visible y las placas que están activas.
+
+No muevas ni sobrescribas los TIFF/PNG de `originales/`.
