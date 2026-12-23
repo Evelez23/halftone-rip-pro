@@ -476,8 +476,8 @@
             padding: 26px 26px 30px; font: 400 .7rem/2 var(--font-mono);
             color: var(--smoke); min-height: 300px; position: relative;
         }
-        .t-line { display: block; opacity: 0; white-space: pre; }
-        .terminal-body.animated .t-line {
+        .t-line {
+            display: block; opacity: 0; white-space: pre-wrap; overflow-wrap: anywhere;
             animation: terminalStep 8s linear infinite;
             animation-delay: calc(var(--step) * 1s);
         }
@@ -491,7 +491,7 @@
             font: 500 .56rem/1.6 var(--font-mono); letter-spacing: .04em;
         }
         @media (prefers-reduced-motion: reduce) {
-            .terminal-body.animated .t-line { animation: none; opacity: 1; }
+            .terminal-body .t-line { animation: none; opacity: 1; }
         }
         .problem-layout, .vie-layout, .comparison-wrap, .knowledge-layout, .video-layout,
             .lab-layout { grid-template-columns: 1fr; }
