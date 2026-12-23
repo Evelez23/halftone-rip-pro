@@ -448,52 +448,31 @@
             letter-spacing: .1em; text-align: center; display: block; margin-top: 6px;
         }
 
-        /* ── PROBLEM / TERMINAL ── */
+        /* ── PRODUCT BRAND STATEMENT ── */
         .problem-layout { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
-        .problem-terminal {
-            background: #0c0c0e; border: 1px solid var(--line-strong);
-            border-radius: 12px; overflow: hidden;
-            box-shadow: 0 30px 80px rgba(0,0,0,.5);
-            position: relative;
+        .problem-brand {
+            min-height: 340px; padding: clamp(28px, 4vw, 56px);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; gap: 26px; position: relative;
         }
-        .problem-terminal::after {
-            content: ''; position: absolute; inset: 0; pointer-events: none;
-            background: linear-gradient(180deg, rgba(255,255,255,.03), transparent 30%);
-            border-radius: 12px;
+        .problem-brand::before, .problem-brand::after {
+            content: ''; position: absolute; width: 74px; height: 74px; pointer-events: none;
+            background: radial-gradient(circle, rgba(255,92,28,.55) 1px, transparent 1.7px);
+            background-size: 8px 8px; opacity: .5;
         }
-        .terminal-header {
-            background: #17171a; padding: 12px 18px;
-            display: flex; align-items: center; gap: 8px;
-            border-bottom: 1px solid var(--line);
+        .problem-brand::before { top: 0; right: 0; }
+        .problem-brand::after { bottom: 0; left: 0; }
+        .problem-brand-tagline {
+            color: var(--ember-2); font: 700 clamp(1.7rem, 3.1vw, 2.7rem)/.98 var(--font-display);
+            letter-spacing: .015em; text-transform: uppercase;
         }
-        .tdot { width: 10px; height: 10px; border-radius: 50%; }
-        .tdot.r { background: #ff5f56; } .tdot.y { background: #ffbd2e; } .tdot.g { background: #27c93f; }
-        .terminal-label { margin-left: 10px; color: var(--smoke); font: 500 .55rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
-        .terminal-body {
-            padding: 26px 26px 30px;
-            font: 400 .7rem/2 var(--font-mono); color: var(--smoke);
-            min-height: 300px;
+        .problem-brand-logo {
+            display: block; width: min(100%, 390px); height: auto;
+            filter: drop-shadow(0 8px 28px rgba(79,160,202,.14));
         }
-        .t-line { display: block; opacity: 0; transform: translateX(-8px); }
-        .t-line.err { color: var(--fail); }
-        .t-line.warn { color: var(--safety); }
-        .t-line.cmd { color: var(--ember-2); }
-        .terminal-body.animated .t-line {
-            animation: typeLine .35s var(--ease-out) forwards;
+        .problem-brand-desc {
+            max-width: 440px; color: var(--smoke); font-size: .9rem; line-height: 1.85;
         }
-        .terminal-body.animated .t-line:nth-child(1){animation-delay:.15s}
-        .terminal-body.animated .t-line:nth-child(2){animation-delay:.55s}
-        .terminal-body.animated .t-line:nth-child(3){animation-delay:1s}
-        .terminal-body.animated .t-line:nth-child(4){animation-delay:1.5s}
-        .terminal-body.animated .t-line:nth-child(5){animation-delay:2s}
-        .terminal-body.animated .t-line:nth-child(6){animation-delay:2.5s}
-        .terminal-body.animated .t-line:nth-child(7){animation-delay:3s}
-        @keyframes typeLine { to { opacity: 1; transform: translateX(0); } }
-        .terminal-cursor {
-            display: inline-block; width: 8px; height: 14px; background: var(--ember);
-            vertical-align: middle; animation: blink 1s steps(2) infinite;
-        }
-        @keyframes blink { 50% { opacity: 0; } }
 
         /* ── SEPARATION LAB ── */
         .separation-lab {
@@ -1372,22 +1351,10 @@
             <p class="section-desc" data-en="Small and mid-size shops need reliable separations, clear previews and fewer avoidable mistakes. Expensive systems and manual workarounds are not always a practical fit. HRP brings key prepress checks and production tools into one focused workflow." data-es="Los talleres pequeños y medianos necesitan separaciones confiables, vistas previas claras y menos errores evitables. Los sistemas costosos y los procesos manuales no siempre son una opción práctica. HRP reúne herramientas de preprensa y revisión en un flujo enfocado.">Small and mid-size shops need reliable separations, clear previews and fewer avoidable mistakes. Expensive systems and manual workarounds are not always a practical fit. HRP brings key prepress checks and production tools into one focused workflow.</p>
         </div>
         <div class="reveal reveal-d2">
-            <div class="problem-terminal">
-                <div class="terminal-header">
-                    <span class="tdot r"></span>
-                    <span class="tdot y"></span>
-                    <span class="tdot g"></span>
-                    <span class="terminal-label" data-en="example · pre-production check" data-es="ejemplo · revisión previa a producción">example · pre-production check</span>
-                </div>
-                <div class="terminal-body" id="terminalBody">
-                    <span class="t-line cmd" data-en="▶ Loading artwork.pdf — 4 channels detected" data-es="▶ Cargando artwork.pdf — se detectaron 4 canales">▶ Loading artwork.pdf — 4 channels detected</span>
-                    <span class="t-line warn" data-en="⚠  DPI/LPI ratio: 5.4:1 — low for a smooth tonal range" data-es="⚠  Relación DPI/LPI: 5.4:1 — baja para lograr una trama tonal suave">⚠  DPI/LPI ratio: 5.4:1 — low for a smooth tonal range</span>
-                    <span class="t-line err" data-en="✕  Channel &quot;Spot_3&quot; has no identifiable color" data-es="✕  El canal &quot;Spot_3&quot; no tiene un color identificable">✕  Channel "Spot_3" has no identifiable color</span>
-                    <span class="t-line warn" data-en="⚠  Ink coverage: 94% — mesh flooding risk" data-es="⚠  Cobertura de tinta: 94% — riesgo de saturación de la malla">⚠  Ink coverage: 94% — mesh flooding risk</span>
-                    <span class="t-line err" data-en="✕  Dark garment — white base not detected" data-es="✕  Prenda oscura — no se detectó una base blanca">✕  Dark garment — white base not detected</span>
-                    <span class="t-line warn" data-en="⚠  2 plates with duplicate channel names" data-es="⚠  2 separaciones tienen nombres de canal duplicados">⚠  2 plates with duplicate channel names</span>
-                    <span class="t-line err" data-en="✕  5 issues found (2 critical) — review before printing" data-es="✕  Se encontraron 5 problemas (2 críticos) — revisa antes de imprimir">✕  5 issues found (2 critical) — review before printing</span>
-                </div>
+            <div class="problem-brand">
+                <p class="problem-brand-tagline" data-en="Better Prepress. Better Control." data-es="Mejor Preprensa. Mejor Control.">Better Prepress. Better Control.</p>
+                <img class="problem-brand-logo" src="logos/hrp-logo.svg" alt="Halftone RIP Pro">
+                <p class="problem-brand-desc" data-en="Professional prepress tools for small and mid-size screen-printing shops." data-es="Herramientas profesionales de preprensa para talleres de serigrafía pequeños y medianos.">Professional prepress tools for small and mid-size screen-printing shops.</p>
             </div>
         </div>
     </div>
@@ -2339,9 +2306,7 @@ window.addEventListener('scroll', function () {
 
 toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-// ══════════════ SCROLL REVEAL + TERMINAL + COUNTERS ══════════════
-const tb = document.getElementById('terminalBody');
-let tbAnimated = false;
+// ══════════════ SCROLL REVEAL + COUNTERS ══════════════
 let countersDone = false;
 const scoreEl = document.getElementById('scoreCounter');
 
@@ -2370,9 +2335,6 @@ const io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         e.target.classList.add('visible');
-        if (!tbAnimated && e.target.querySelector && e.target.querySelector('#terminalBody')) {
-            tb.classList.add('animated'); tbAnimated = true;
-        }
         if (e.target.querySelector && e.target.querySelector('.confidence-card')) animateCounters();
         io.unobserve(e.target);
     });
