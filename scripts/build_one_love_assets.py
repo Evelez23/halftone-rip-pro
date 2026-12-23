@@ -33,7 +33,7 @@ PLATES = (
     "6-_white",
 )
 PREVIEW_MAX_SIDE = 1400
-TILE_SIZE = 512
+TILE_SIZE = 1024
 
 
 def build_preview(source: Path, destination: Path) -> tuple[int, int]:
