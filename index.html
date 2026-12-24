@@ -1419,21 +1419,22 @@
 <section class="section" id="story">
     <div class="reveal" style="text-align:center;">
         <div class="eyebrow center" data-en="Visual Integrity in Practice" data-es="Visual Integrity en Acción">Visual Integrity in Practice</div>
-        <h2 class="section-h2" style="margin:0 auto 24px;" data-en="A confidence score for a clearer visual review." data-es="Una puntuación de confianza para una revisión visual más clara.">A confidence score for a clearer visual review.</h2>
+        <h2 class="section-h2" style="margin:0 auto 18px;" data-en="Review the areas before printing." data-es="Revisa las zonas antes de imprimir.">Review the areas before printing.</h2>
+        <p class="section-desc" style="margin:0 auto;text-align:center;" data-en="Visual Integrity compares your separations with a reference and highlights areas worth reviewing before you expose screens." data-es="Visual Integrity compara tus separaciones con una referencia y señala las zonas que conviene revisar antes de revelar las pantallas.">Visual Integrity compares your separations with a reference and highlights areas worth reviewing before you expose screens.</p>
     </div>
     <div class="audience-grid reveal reveal-d2">
         <div class="audience-card">
-            <h4 data-en="Understand the score" data-es="Comprende la puntuación">Understand the score</h4>
-            <p class="section-desc" style="margin:0;" data-en="Visual Integrity presents a confidence score to help you assess the visual result of your job. It is a review aid, not a guarantee of print quality." data-es="Visual Integrity presenta una puntuación de confianza que te ayuda a valorar el resultado visual de tu trabajo. Es una herramienta de revisión, no una garantía de calidad de impresión.">Visual Integrity presents a confidence score to help you assess the visual result of your job. It is a review aid, not a guarantee of print quality.</p>
+            <h4 data-en="Compare with a reference" data-es="Comparación con una referencia">Compare with a reference</h4>
+            <p class="section-desc" style="margin:0;" data-en="Compare the combined plate coverage on screen with an aligned reference image. The result indicates whether there are areas that need a closer look." data-es="Compara la cobertura del compuesto en pantalla con una imagen de referencia alineada. El resultado indica si hay zonas que necesitan una revisión más detallada.">Compare the combined plate coverage on screen with an aligned reference image. The result indicates whether there are areas that need a closer look.</p>
         </div>
         <div class="audience-card">
-            <h4 data-en="Review the comparison" data-es="Revisa la comparación">Review the comparison</h4>
-            <p class="section-desc" style="margin:0;" data-en="Use the visual comparison between the combined separations and the reference artwork as context for interpreting the score." data-es="Utiliza la comparación visual entre las separaciones combinadas y el diseño de referencia como contexto para interpretar la puntuación.">Use the visual comparison between the combined separations and the reference artwork as context for interpreting the score.</p>
+            <h4 data-en="Check plate overlaps" data-es="Revisión de solapes entre placas">Check plate overlaps</h4>
+            <p class="section-desc" style="margin:0;" data-en="The knockout analysis checks geometric overlaps between design plates without requiring a reference image. It accounts for the specified trap and excludes technical marks and common outlines." data-es="El análisis de knockout detecta solapes geométricos entre las placas de diseño sin necesitar una imagen de referencia. Tiene en cuenta el trap indicado y excluye las marcas técnicas y los contornos comunes.">The knockout analysis checks geometric overlaps between design plates without requiring a reference image. It accounts for the specified trap and excludes technical marks and common outlines.</p>
         </div>
     </div>
     <div class="audience-grid reveal reveal-d2" style="margin-top:20px;">
-        <div class="img-frame" data-slot="story-integrity" data-size="1200×750" data-alt="Visual Integrity confidence score">
-            <div class="img-frame-placeholder"><div class="frame-icon">◎</div><div class="frame-label" data-en="Visual Integrity confidence score" data-es="Puntuación de confianza de Visual Integrity">Visual Integrity confidence score</div></div>
+        <div class="img-frame" data-slot="story-integrity" data-size="1200×750" data-alt="Visual Integrity analysis result">
+            <div class="img-frame-placeholder"><div class="frame-icon">◎</div><div class="frame-label" data-en="Visual Integrity analysis result" data-es="Resultado del análisis de Visual Integrity">Visual Integrity analysis result</div></div>
         </div>
         <div class="img-frame" data-slot="story-comparison" data-size="1200×750" data-alt="Artwork comparison">
             <div class="img-frame-placeholder"><div class="frame-icon">🧩</div><div class="frame-label" data-en="Artwork comparison" data-es="Comparación del diseño">Artwork comparison</div></div>
@@ -1556,9 +1557,13 @@
     </div>
     <div class="reveal reveal-d2" style="margin-top:60px;">
         <div class="confidence-card">
-            <div class="confidence-label" data-en="Visual Integrity Confidence" data-es="Confianza de Visual Integrity">Visual Integrity Confidence</div>
-            <div class="confidence-score"><span id="scoreCounter">0.00</span><span>%</span></div>
-            <div class="confidence-status" data-en="Illustrative example — not a production guarantee" data-es="Ejemplo ilustrativo — no es una garantía de producción">Illustrative example — not a production guarantee</div>
+            <div class="confidence-label" data-en="Analysis result" data-es="Resultado del análisis">Analysis result</div>
+            <div class="confidence-grade" data-en="Matches" data-es="Coincide">Matches</div>
+            <div class="confidence-status" data-en="0 areas to review" data-es="0 zonas a revisar">0 areas to review</div>
+            <div class="confidence-list">
+                <div class="confidence-list-item"><span class="check">✓</span><span data-en="No differences requiring review were detected." data-es="No se detectaron diferencias que requieran revisión.">No differences requiring review were detected.</span></div>
+                <div class="confidence-list-item"><span class="check">✓</span><span data-en="Illustrative example. Actual findings depend on the artwork and analysis settings." data-es="Ejemplo ilustrativo. Los hallazgos reales dependen del diseño y de la configuración del análisis.">Illustrative example. Actual findings depend on the artwork and analysis settings.</span></div>
+            </div>
         </div>
     </div>
 </section>
@@ -1692,12 +1697,12 @@
         <div class="feature-card-img reveal reveal-d3">
             <div class="feature-badge" data-en="Preventive" data-es="Preventivo">Preventive</div>
             <h3 data-en="Artwork & Separation Check" data-es="Revisión de Diseño y Separaciones">Artwork & Separation Check</h3>
-            <p data-en="Compare the combined separations with a reference image you upload. Visual Integrity provides a confidence score to support your review of the result." data-es="Compara las separaciones combinadas con una imagen de referencia que cargas. Visual Integrity ofrece una puntuación de confianza como apoyo para revisar el resultado.">Compare the combined separations with a reference image you upload. Visual Integrity provides a confidence score to support your review of the result.</p>
+            <p data-en="Compare the combined separations with a reference image you upload. Visual Integrity identifies areas that may need a closer review." data-es="Compara las separaciones combinadas con una imagen de referencia que cargas. Visual Integrity señala las zonas que pueden necesitar una revisión más detallada.">Compare the combined separations with a reference image you upload. Visual Integrity provides a confidence score to support your review of the result.</p>
             <div class="img-frame" data-slot="feat-check" data-size="1200×750">
                 <div class="img-frame-placeholder">
                     <div class="frame-icon">🔬</div>
                     <div class="frame-label" data-en="Visual Integrity™ · Difference map" data-es="Visual Integrity™ · Mapa de diferencias">Visual Integrity™ · Difference map</div>
-                    <div class="frame-hint" data-en="Screenshot of the Visual Integrity confidence score" data-es="Captura de la puntuación de confianza de Visual Integrity">Screenshot of the Visual Integrity confidence score</div>
+                    <div class="frame-hint" data-en="Screenshot of the Visual Integrity analysis result" data-es="Captura de la puntuación de confianza de Visual Integrity">Screenshot of the Visual Integrity confidence score</div>
                 </div>
             </div>
         </div>
@@ -1716,7 +1721,7 @@
         <div class="feature-card-img reveal reveal-d2">
             <div class="feature-badge" data-en="Aware" data-es="Consciente">Aware</div>
             <h3 data-en="Visual Review Summary" data-es="Resumen de Revisión Visual">Visual Review Summary</h3>
-            <p data-en="Review the Visual Integrity confidence score alongside the comparison between your separations and the reference artwork." data-es="Revisa la puntuación de confianza de Visual Integrity junto con la comparación entre tus separaciones y el diseño de referencia.">Review the Visual Integrity confidence score alongside the comparison between your separations and the reference artwork.</p>
+            <p data-en="Review the analysis result alongside the comparison between your separations and the reference artwork." data-es="Revisa el resultado del análisis junto con la comparación entre tus separaciones y el diseño de referencia.">Review the Visual Integrity confidence score alongside the comparison between your separations and the reference artwork.</p>
             <div class="img-frame" data-slot="feat-analysis" data-size="1200×750">
                 <div class="img-frame-placeholder">
                     <div class="frame-icon">📊</div>
@@ -1887,7 +1892,7 @@
             </div>
             <div class="gallery-caption">
                 <strong data-en="Visual Integrity Review" data-es="Revisión de Integridad Visual">Visual Integrity Review</strong>
-                <span data-en="Use the confidence score and visual comparison as a guide during prepress review." data-es="Utiliza la puntuación de confianza y la comparación visual como guía durante la revisión de preprensa.">Use the confidence score and visual comparison as a guide during prepress review.</span>
+                <span data-en="Use the analysis result and visual comparison as a guide during prepress review." data-es="Utiliza el resultado del análisis y la comparación visual como guía durante la revisión de preprensa.">Use the confidence score and visual comparison as a guide during prepress review.</span>
             </div>
         </div>
     </div>
