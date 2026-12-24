@@ -1697,12 +1697,12 @@
         <div class="feature-card-img reveal reveal-d3">
             <div class="feature-badge" data-en="Preventive" data-es="Preventivo">Preventive</div>
             <h3 data-en="Artwork & Separation Check" data-es="Revisión de Diseño y Separaciones">Artwork & Separation Check</h3>
-            <p data-en="Compare the combined separations with a reference image you upload. Visual Integrity identifies areas that may need a closer review." data-es="Compara las separaciones combinadas con una imagen de referencia que cargas. Visual Integrity señala las zonas que pueden necesitar una revisión más detallada.">Compare the combined separations with a reference image you upload. Visual Integrity provides a confidence score to support your review of the result.</p>
+            <p data-en="Compare the combined separations with a reference image you upload. Visual Integrity identifies areas that may need a closer review." data-es="Compara las separaciones combinadas con una imagen de referencia que cargas. Visual Integrity señala las zonas que pueden necesitar una revisión más detallada.">Compare the combined separations with a reference image you upload. Visual Integrity identifies areas that may need a closer review.</p>
             <div class="img-frame" data-slot="feat-check" data-size="1200×750">
                 <div class="img-frame-placeholder">
                     <div class="frame-icon">🔬</div>
                     <div class="frame-label" data-en="Visual Integrity™ · Difference map" data-es="Visual Integrity™ · Mapa de diferencias">Visual Integrity™ · Difference map</div>
-                    <div class="frame-hint" data-en="Screenshot of the Visual Integrity analysis result" data-es="Captura de la puntuación de confianza de Visual Integrity">Screenshot of the Visual Integrity confidence score</div>
+                    <div class="frame-hint" data-en="Screenshot of the Visual Integrity analysis result" data-es="Captura del resultado del análisis de Visual Integrity">Screenshot of the Visual Integrity confidence score</div>
                 </div>
             </div>
         </div>
@@ -1721,7 +1721,7 @@
         <div class="feature-card-img reveal reveal-d2">
             <div class="feature-badge" data-en="Aware" data-es="Consciente">Aware</div>
             <h3 data-en="Visual Review Summary" data-es="Resumen de Revisión Visual">Visual Review Summary</h3>
-            <p data-en="Review the analysis result alongside the comparison between your separations and the reference artwork." data-es="Revisa el resultado del análisis junto con la comparación entre tus separaciones y el diseño de referencia.">Review the Visual Integrity confidence score alongside the comparison between your separations and the reference artwork.</p>
+            <p data-en="Review the analysis result alongside the comparison between your separations and the reference artwork." data-es="Revisa el resultado del análisis junto con la comparación entre tus separaciones y el diseño de referencia.">Review the analysis result alongside the comparison between your separations and the reference artwork.</p>
             <div class="img-frame" data-slot="feat-analysis" data-size="1200×750">
                 <div class="img-frame-placeholder">
                     <div class="frame-icon">📊</div>
@@ -1892,7 +1892,7 @@
             </div>
             <div class="gallery-caption">
                 <strong data-en="Visual Integrity Review" data-es="Revisión de Integridad Visual">Visual Integrity Review</strong>
-                <span data-en="Use the analysis result and visual comparison as a guide during prepress review." data-es="Utiliza el resultado del análisis y la comparación visual como guía durante la revisión de preprensa.">Use the confidence score and visual comparison as a guide during prepress review.</span>
+                <span data-en="Use the analysis result and visual comparison as a guide during prepress review." data-es="Utiliza el resultado del análisis y la comparación visual como guía durante la revisión de preprensa.">Use the analysis result and visual comparison as a guide during prepress review.</span>
             </div>
         </div>
     </div>
@@ -2348,18 +2348,10 @@ toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior
 
 // ══════════════ SCROLL REVEAL + COUNTERS ══════════════
 let countersDone = false;
-const scoreEl = document.getElementById('scoreCounter');
 
 function animateCounters() {
     if (countersDone) return;
     countersDone = true;
-    const target = 99.87, dur = 1600, start = performance.now();
-    (function count(now) {
-        const k = Math.min((now - start) / dur, 1);
-        const eased = 1 - Math.pow(1 - k, 3);
-        scoreEl.textContent = (target * eased).toFixed(2);
-        if (k < 1) requestAnimationFrame(count);
-    })(start);
     document.querySelectorAll('[data-count]').forEach(function (el) {
         const end = parseInt(el.dataset.count, 10) || 0;
         const d2 = 1200, s2 = performance.now();
