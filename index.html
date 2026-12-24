@@ -484,13 +484,12 @@
         }
         .t-line {
             display: block; opacity: 0; white-space: pre-wrap; overflow-wrap: anywhere;
-            animation: terminalStep 8s linear infinite;
-            animation-delay: calc(var(--step) * 1s);
+            animation: terminalStep .35s ease-out forwards;
+            animation-delay: calc(var(--step) * .85s);
         }
         @keyframes terminalStep {
-            0%, 5% { opacity: 0; }
-            8%, 13% { opacity: 1; }
-            16%, 100% { opacity: 0; }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
         .terminal-disclaimer {
             padding: 0 26px 20px; color: var(--deep-smoke);
