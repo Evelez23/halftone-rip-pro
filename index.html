@@ -2744,10 +2744,11 @@ applyLanguageImages();
             tile.src = url;
             tileCache.set(url, tile);
         }
-        tile.style.left = left + 'px';
-        tile.style.top = top + 'px';
-        tile.style.width = width + 'px';
-        tile.style.height = height + 'px';
+        // Slightly overlap adjacent tiles to hide subpixel rasterization seams.
+        tile.style.left = (left - 0.5) + 'px';
+        tile.style.top = (top - 0.5) + 'px';
+        tile.style.width = (width + 1) + 'px';
+        tile.style.height = (height + 1) + 'px';
         tile.style.display = 'block';
         return tile;
     }
