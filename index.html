@@ -2768,7 +2768,8 @@ applyLanguageImages();
 
     function trimCache() {
         if (tileCache.size <= maxCachedTiles) return;
-        const attached = new Set(Array.from(content.children));
+        // Tiles now live inside per-plate wrapper elements, not as direct children.
+        const attached = new Set(content.querySelectorAll('.lab-magnifier-tile'));
         for (const [url, tile] of tileCache) {
             if (!attached.has(tile)) {
                 tileCache.delete(url);
@@ -2791,7 +2792,11 @@ applyLanguageImages();
         const maxTileX = Math.min(Math.ceil(5577 / tileSize) - 1, Math.floor(Math.max(0, rightPixel - 1) / tileSize));
         const maxTileY = Math.min(Math.ceil(7632 / tileSize) - 1, Math.floor(Math.max(0, bottomPixel - 1) / tileSize));
         const visiblePlates = originals.filter(function (plate) { return !plate.classList.contains('is-off'); });
-        const signature = visiblePlates.map(function (plate) { return plate.dataset.ink; }).join(',') + '|' + minTileX + ',' + minTileY + ',' + maxTileX + ',' + maxTileY;
+        // Tile geometry depends on magnification and responsive stage width too.
+        const signature = visiblePlates.map(function (plate) { return plate.dataset.ink; }).join(',') +
+            '|' + minTileX + ',' + minTileY + ',' + maxTileX + ',' + maxTileY +
+            '|scale:' + scale.toFixed(6) +
+            '|stage:' + rect.width.toFixed(2) + 'x' + rect.height.toFixed(2);
         if (signature === lastTileSignature) return;
         lastTileSignature = signature;
         const fragment = document.createDocumentFragment();
