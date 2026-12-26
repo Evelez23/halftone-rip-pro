@@ -594,7 +594,24 @@
         .lab-magnifier.is-active { display:block; }
         .lab-magnifier-content { position:absolute; top:0; left:0; transform-origin:top left; }
         .lab-magnifier-content img { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; }
-        .lab-magnifier-content .lab-magnifier-tile { inset:auto; max-width:none; object-fit:fill; }
+        .lab-magnifier-content .lab-magnifier-plate {
+            position:absolute; inset:0; width:100%; height:100%;
+        }
+        .lab-magnifier-content .lab-magnifier-tile {
+            inset:auto; max-width:none; object-fit:fill;
+        }
+        .lab-magnifier-plate[data-ink="underbase"],
+        .lab-magnifier-plate[data-ink="highlight"] { mix-blend-mode:normal; }
+        .lab-magnifier-plate[data-ink="cyan"],
+        .lab-magnifier-plate[data-ink="magenta"],
+        .lab-magnifier-plate[data-ink="yellow"],
+        .lab-magnifier-plate[data-ink="black"] { mix-blend-mode:multiply; }
+        .lab-magnifier-plate[data-ink="underbase"] { filter:url(#plate-underbase); }
+        .lab-magnifier-plate[data-ink="cyan"] { filter:url(#plate-cyan); }
+        .lab-magnifier-plate[data-ink="magenta"] { filter:url(#plate-magenta); }
+        .lab-magnifier-plate[data-ink="yellow"] { filter:url(#plate-yellow); }
+        .lab-magnifier-plate[data-ink="black"] { filter:url(#plate-black); }
+        .lab-magnifier-plate[data-ink="highlight"] { filter:url(#plate-highlight); }
         .lab-magnifier-crosshair {
             position:absolute; inset:50% auto auto 50%; width:18px; height:18px;
             transform:translate(-50%,-50%); border:1px solid rgba(255,255,255,.75);
@@ -2731,7 +2748,7 @@ applyLanguageImages();
         let tile = tileCache.get(url);
         if (!tile) {
             tile = document.createElement('img');
-            tile.className = 'lab-plate lab-magnifier-tile';
+            tile.className = 'lab-magnifier-tile';
             tile.dataset.ink = ink;
             tile.alt = '';
             tile.setAttribute('aria-hidden', 'true');
@@ -2783,6 +2800,9 @@ applyLanguageImages();
             if (plate.classList.contains('is-off')) return;
             const base = plate.dataset.tileBase;
             const ink = plate.dataset.ink;
+            const plateGroup = document.createElement('div');
+            plateGroup.className = 'lab-magnifier-plate';
+            plateGroup.dataset.ink = ink;
             for (let ty = minTileY; ty <= maxTileY; ty++) {
                 for (let tx = minTileX; tx <= maxTileX; tx++) {
                     const px = tx * tileSize;
@@ -2797,9 +2817,10 @@ applyLanguageImages();
                         pixelWidth * scale,
                         pixelHeight * scale
                     );
-                    fragment.appendChild(tile);
+                    plateGroup.appendChild(tile);
                 }
             }
+            fragment.appendChild(plateGroup);
         });
         content.replaceChildren(fragment);
         trimCache();
