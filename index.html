@@ -1131,6 +1131,11 @@
 
         /* ── PREVIEW SHOTS ── */
         .preview-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1100px; margin: 48px auto 0; }
+        .preview-disclaimer {
+            max-width: 900px; margin: 22px auto 0; padding: 0 18px;
+            color: var(--smoke); font-size: .72rem; line-height: 1.8;
+            text-align: center; opacity: .82;
+        }
 
         @media (max-width: 1000px) {
             .nav-links { display: none; }
@@ -1463,7 +1468,7 @@
     <div class="reveal" style="text-align:center;">
         <div class="eyebrow center" data-en="Print Preview" data-es="Vista Previa de Impresión">Print Preview</div>
         <h2 class="section-h2" style="margin:0 auto 24px;" data-en="See how it will look on the shirt before burning screens." data-es="Mira cómo se verá en la prenda antes de revelar pantallas.">See how it will look on the shirt before burning screens.</h2>
-        <p class="section-desc" style="margin:0 auto;text-align:center;" data-en="Once HRP creates the halftone dots, it merges all the plates into one image that approximates the screen-printed result. Illustrative approximation: effects like ink spread are not simulated yet." data-es="Una vez que HRP genera los puntos de trama, une todas las placas en una imagen que aproxima el resultado impreso en serigrafía. Aproximación ilustrativa: efectos como el estallido de tinta todavía no se simulan.">Once HRP creates the halftone dots, it merges all the plates into one image that approximates the screen-printed result. Illustrative approximation: effects like ink spread are not simulated yet.</p>
+        <p class="section-desc" style="margin:0 auto;text-align:center;" data-en="Once HRP generates the halftone dots, it combines all plates and applies print simulation to provide a visual reference of how the design could look on the garment." data-es="Una vez que HRP genera los puntos de trama, combina todas las placas y aplica la simulación de impresión para ofrecer una referencia visual de cómo podría verse el diseño sobre la prenda.">Once HRP generates the halftone dots, it combines all plates and applies print simulation to provide a visual reference of how the design could look on the garment.</p>
     </div>
     <div class="preview-shots reveal reveal-d2">
         <div>
@@ -1476,6 +1481,7 @@
             <div class="img-frame" data-slot="preview-diff" data-size="1200×900"><div class="img-frame-placeholder"><div class="frame-icon">🖼</div><div class="frame-label" data-en="Difference map" data-es="Mapa de diferencias">Difference map</div></div></div>
         </div>
     </div>
+    <p class="preview-disclaimer reveal reveal-d2" data-en="The simulation is a visual reference, not a guarantee of the final print. Actual results may vary depending on mesh type and tension, printing pressure and technique, inks, substrate and each shop's production conditions." data-es="La simulación es una referencia visual, no una garantía del resultado final. La impresión real puede variar según el tipo y la tensión de la malla, la presión y técnica de impresión, las tintas, el sustrato y las condiciones de cada taller.">La simulación es una referencia visual, no una garantía del resultado final. La impresión real puede variar según el tipo y la tensión de la malla, la presión y técnica de impresión, las tintas, el sustrato y las condiciones de cada taller.</p>
     <div class="audience-grid reveal reveal-d2">
         <div class="audience-card">
             <h4 data-en="Simulated result" data-es="Resultado simulado">Simulated result</h4>
