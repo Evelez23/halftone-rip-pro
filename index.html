@@ -1182,7 +1182,7 @@
             opacity: 0; cursor: ew-resize; touch-action: pan-y;
         }
         .comparison-range:focus-visible {
-            opacity: 1; outline: 3px solid var(--ember); outline-offset: -4px;
+            opacity: 0; outline: 3px solid var(--ember); outline-offset: -4px;
         }
         .preview-caption { padding: 18px 3px 0; }
         .preview-index { display: block; margin-bottom: 8px; color: var(--ember-2); font: 500 .56rem var(--font-mono); letter-spacing: .16em; }
@@ -3020,6 +3020,26 @@ applyLanguageImages();
             frame.style.setProperty('--compare-position', value + '%');
             range.setAttribute('aria-valuetext', value + ' percent');
         }
+        function setFromPointer(event) {
+            const rect = frame.getBoundingClientRect();
+            if (!rect.width) return;
+            range.value = String(Math.round(Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)) * 100));
+            updateComparison();
+        }
+        let dragging = false;
+        frame.addEventListener('pointerdown', function (event) {
+            if (event.pointerType === 'mouse' && event.button !== 0) return;
+            dragging = true;
+            frame.setPointerCapture(event.pointerId);
+            event.preventDefault();
+            setFromPointer(event);
+        });
+        frame.addEventListener('pointermove', function (event) {
+            if (dragging) setFromPointer(event);
+        });
+        function stopDragging() { dragging = false; }
+        frame.addEventListener('pointerup', stopDragging);
+        frame.addEventListener('pointercancel', stopDragging);
         range.addEventListener('input', updateComparison);
         updateComparison();
     });
