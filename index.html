@@ -757,7 +757,7 @@
             font: 800 .85rem var(--font-display); text-transform: uppercase;
             letter-spacing: .05em; margin-bottom: 10px;
         }
-        .workflow-desc { font-size: .7rem; color: var(--smoke); line-height: 1.75; }
+        .workflow-desc { font-size: .7rem; color: var(--smoke); line-height: 1.75; }\n        .workflow-desc p { margin: 0 0 10px; }\n        .workflow-desc p:last-child { margin-bottom: 0; }
 
         /* ── KNOWLEDGE ── */
         .knowledge-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
@@ -1664,38 +1664,47 @@
             <span data-en="From Artwork" data-es="Del Diseño">From Artwork</span><br>
             <span class="em" data-en="to Print-Ready Files." data-es="a Archivos Listos para Imprimir.">to Print-Ready Files.</span>
         </h2>
-        <p class="section-desc" data-en="A straightforward process: bring in a supported file, check the job, review the separations and export the files your production team needs." data-es="Un proceso sencillo: importa un archivo compatible, revisa el trabajo, comprueba las separaciones y exporta los archivos que necesita tu equipo de producción.">A straightforward process: bring in a supported file, check the job, review the separations and export the files your production team needs.</p>
+        <p class="section-desc" data-en="Follow the order of the actual production workflow: prepare the channels and halftone settings before processing, then review and export." data-es="Sigue el orden del flujo real de producción: prepara los canales y la trama antes de procesar; después revisa y exporta.">Follow the order of the actual production workflow: prepare the channels and halftone settings before processing, then review and export.</p>
     </div>
     <div class="workflow-progress" aria-hidden="true"><i id="workflowProgressFill"></i></div>
     <div class="workflow-track reveal reveal-d2">
         <div class="workflow-step">
             <span class="workflow-icon">📥</span>
-            <div class="workflow-title" data-en="Import" data-es="Importar">Import</div>
-            <div class="workflow-desc" data-en="Import compatible PostScript (.ps) or PDF/X-4 files with named spot channels. EPS is not supported — export from Illustrator as PDF/X-4 or .ps first." data-es="Importa archivos PostScript (.ps) o PDF/X-4 compatibles con canales spot con nombre. EPS no es compatible: exporta desde Illustrator como PDF/X-4 o .ps primero.">Import compatible PostScript (.ps) or PDF/X-4 files with named spot channels. EPS is not supported — export from Illustrator as PDF/X-4 or .ps first.</div>
+            <div class="workflow-title" data-en="1. Import" data-es="1. Importar">1. Import</div>
+            <div class="workflow-desc" data-en="Load PostScript (.ps) or PDF/X-4 files with named spot or process-color (CMYK) channels. EPS is not supported — export from Illustrator as PDF/X-4 or .ps first." data-es="Carga archivos PostScript (.ps) o PDF/X-4 con tintas con nombre, spot o de proceso (CMYK). EPS no es compatible: exporta desde Illustrator como PDF/X-4 o .ps.">Load PostScript (.ps) or PDF/X-4 files with named spot or process-color (CMYK) channels. EPS is not supported — export from Illustrator as PDF/X-4 or .ps first.</div>
+        </div>
+        <div class="workflow-step">
+            <span class="workflow-icon">🎨</span>
+            <div class="workflow-title" data-en="2. Channels &amp; Colors" data-es="2. Canales y colores">2. Channels &amp; Colors</div>
+            <div class="workflow-desc" data-en="Review the inks in the file, remove channels that should not be printed and confirm their colors. Do this before processing." data-es="Revisa las tintas del archivo, elimina los canales que no deben imprimirse y confirma sus colores. Hazlo antes de procesar.">Review the inks in the file, remove channels that should not be printed and confirm their colors. Do this before processing.</div>
         </div>
         <div class="workflow-step">
             <span class="workflow-icon">🔍</span>
-            <div class="workflow-title" data-en="Preflight" data-es="Preflight">Preflight</div>
-            <div class="workflow-desc" data-en="Examines the technical conditions of the job before production: fonts, resolution and overprints." data-es="Examina las condiciones técnicas del trabajo antes de producir: fuentes, resolución y overprints.">Examines the technical conditions of the job before production: fonts, resolution and overprints.</div>
-        </div>
-        <div class="workflow-step">
-            <span class="workflow-icon">🧠</span>
-            <div class="workflow-title" data-en="Review" data-es="Revisión">Review</div>
-            <div class="workflow-desc" data-en="Review channels, colors and separations. Compare the composite against a reference image to flag missing or shifted elements." data-es="Revisa canales, colores y separaciones. Compara el composite con una imagen de referencia para señalar elementos faltantes o desplazados.">Review channels, colors and separations. Compare the composite against a reference image to flag missing or shifted elements.</div>
+            <div class="workflow-title" data-en="3. Preflight" data-es="3. Preflight">3. Preflight</div>
+            <div class="workflow-desc" data-en="Check technical conditions before production, including fonts, resolution and overprints. This is a preliminary check, not a substitute for a press test." data-es="Revisa las condiciones técnicas antes de producir, incluidas fuentes, resolución y overprints. Es una revisión previa; no sustituye la prueba de prensa.">Check technical conditions before production, including fonts, resolution and overprints. This is a preliminary check, not a substitute for a press test.</div>
         </div>
         <div class="workflow-step">
             <span class="workflow-icon">🔲</span>
-            <div class="workflow-title" data-en="Halftone" data-es="Semitono">Halftone</div>
-            <div class="workflow-desc" data-en="Configure frequency, channel angles and dot shape per channel. 5 dot shapes · example: 9 plates at 600 DPI in ~2 min (varies by PC)." data-es="Configura frecuencia, ángulos por canal y forma del punto. 5 formas de punto · ejemplo: 9 placas a 600 DPI en ~2 min (según el equipo).">Configure frequency, channel angles and dot shape per channel. 5 dot shapes · example: 9 plates at 600 DPI in ~2 min (varies by PC).</div>
+            <div class="workflow-title" data-en="4. Halftone" data-es="4. Semitono">4. Halftone</div>
+            <div class="workflow-desc" data-en="Set the frequency (LPI), channel angles and dot shape. Configure these before processing: they determine the TIFF separations that HRP generates. Processing time depends on the artwork size and your computer." data-es="Configura la frecuencia (LPI), los ángulos por canal y la forma del punto. Hazlo antes de procesar: estos valores determinan los TIFF de separación que genera HRP. El tiempo depende del tamaño del arte y del equipo.">Set the frequency (LPI), channel angles and dot shape. Configure these before processing: they determine the TIFF separations that HRP generates. Processing time depends on the artwork size and your computer.</div>
+        </div>
+        <div class="workflow-step">
+            <span class="workflow-icon">🧠</span>
+            <div class="workflow-title" data-en="5. Process &amp; Review" data-es="5. Procesar y revisar">5. Process &amp; Review</div>
+            <div class="workflow-desc">
+                <p data-en="Generate the separations, then review them in two different ways:" data-es="Genera las separaciones y después revísalas de dos maneras distintas:">Generate the separations, then review them in two different ways:</p>
+                <p><strong>Visual Integrity:</strong> <span data-en="analyzes the separations for knockout overlaps and other production conditions, without requiring a reference image." data-es="analiza las separaciones en busca de solapes de knockout y otras condiciones de producción, sin necesitar una imagen de referencia.">analyzes the separations for knockout overlaps and other production conditions, without requiring a reference image.</span></p>
+                <p><strong data-en="Reference comparison:" data-es="Comparación con referencia:">Reference comparison:</strong> <span data-en="compares the composite with a reference image to identify missing or shifted elements and colors that were not knocked out." data-es="compara el composite con una imagen de referencia para detectar elementos faltantes o desplazados y colores que no se hayan cortado.">compares the composite with a reference image to identify missing or shifted elements and colors that were not knocked out.</span></p>
+                <p data-en="Print Simulation (dot gain and build-up) affects the preview only, never the TIFF files." data-es="La simulación de impresión (dot gain y build-up) solo afecta la vista previa, nunca los archivos TIFF.">Print Simulation (dot gain and build-up) affects the preview only, never the TIFF files.</p>
+            </div>
         </div>
         <div class="workflow-step">
             <span class="workflow-icon">📤</span>
-            <div class="workflow-title" data-en="Export" data-es="Exportar">Export</div>
-            <div class="workflow-desc" data-en="Generate the output files available for production: PNG per plate, ZIP bundle and production PDF. Everything stays on your PC." data-es="Genera los archivos de salida disponibles para producción: PNG por placa, paquete ZIP y PDF de producción. Todo permanece en tu PC.">Generate the output files available for production: PNG per plate, ZIP bundle and production PDF. Everything stays on your PC.</div>
+            <div class="workflow-title" data-en="6. Export" data-es="6. Exportar">6. Export</div>
+            <div class="workflow-desc" data-en="Export the production files available in HRP, including PNG files for each plate and a ZIP package. Everything stays on your PC." data-es="Exporta los archivos de producción disponibles en HRP, incluidos los PNG de cada placa y un paquete ZIP. Todo permanece en tu PC.">Export the production files available in HRP, including PNG files for each plate and a ZIP package. Everything stays on your PC.</div>
         </div>
     </div>
 </section>
-
 <section class="section alt" id="knowledge">
     <div class="knowledge-layout">
         <div class="reveal">
