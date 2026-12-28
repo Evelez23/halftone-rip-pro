@@ -719,132 +719,48 @@
         .confidence-list-item { font: 500 .65rem var(--font-mono); color: var(--smoke); display: flex; align-items: center; gap: 10px; }
         .confidence-list-item .check { color: var(--ok); font-weight: 700; }
 
-        /* ── WORKFLOW EXPLORER ── */
-        .workflow-progress {
-            max-width: 1320px; margin: 60px auto 0; height: 2px;
-            background: rgba(255,255,255,.06); border-radius: 2px;
-            position: relative; overflow: hidden;
-        }
-        .workflow-progress i {
-            position: absolute; inset: 0; display: block;
-            background: linear-gradient(90deg, var(--ember), var(--safety));
-            transform: scaleX(0); transform-origin: left;
-        }
-        .workflow-explorer {
-            max-width: 1320px; margin: 34px auto 0;
-            display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(270px, .75fr);
-            gap: clamp(18px, 3vw, 38px); align-items: stretch;
-        }
-        .workflow-feature {
-            min-width: 0; position: relative; overflow: hidden;
-            display: flex; flex-direction: column; justify-content: space-between;
-            background: var(--card); border: 1px solid var(--line);
-            border-radius: 16px; padding: clamp(16px, 2.2vw, 28px);
-            min-height: 530px;
-        }
-        .workflow-feature-media {
-            position: relative; display: grid; place-items: center;
-            min-height: 300px; flex: 1; overflow: hidden;
-            background: #0b0b0d; border-radius: 10px;
-        }
-        .workflow-feature-media::after {
-            content: ''; position: absolute; inset: 0; pointer-events: none;
-            background: linear-gradient(180deg, transparent 70%, rgba(0,0,0,.28));
-        }
-        .workflow-feature-media img {
-            display: block; width: 100%; height: 100%; max-height: 430px;
-            object-fit: contain; position: absolute; inset: 0;
-            opacity: 0; transform: scale(.975);
-            transition: opacity .48s ease, transform .72s var(--ease-out);
-        }
-        .workflow-feature-media img.is-visible { opacity: 1; transform: scale(1); }
-        .workflow-feature-number {
-            position: absolute; z-index: 1; left: 18px; top: 14px;
-            font: 700 .68rem var(--font-mono); letter-spacing: .16em;
-            color: var(--safety); background: rgba(10,10,11,.78);
-            border: 1px solid var(--line-strong); padding: 8px 11px;
-        }
-        .workflow-feature-copy {
-            padding: 24px 4px 2px; opacity: 1; transform: translateY(0);
-            transition: opacity .22s ease, transform .32s var(--ease-out);
-        }
-        .workflow-feature-copy.is-changing { opacity: 0; transform: translateY(9px); }
-        .workflow-feature-kicker {
-            color: var(--ember-2); font: 600 .58rem var(--font-mono);
-            text-transform: uppercase; letter-spacing: .2em; margin-bottom: 8px;
-        }
-        .workflow-feature-title {
-            font: 800 clamp(1.45rem, 2.8vw, 2.25rem)/1.02 var(--font-display);
-            text-transform: uppercase; letter-spacing: .025em; margin-bottom: 12px;
-        }
-        .workflow-feature-desc {
-            max-width: 760px; color: var(--smoke);
-            font-size: .82rem; line-height: 1.8;
-        }
-        .workflow-steps {
-            display: flex; flex-direction: column; gap: 8px;
-        }
-        .workflow-step {
-            width: 100%; min-width: 0; min-height: 76px;
-            display: grid; grid-template-columns: 76px minmax(0,1fr) 18px;
-            align-items: center; gap: 13px; padding: 8px 12px 8px 8px;
-            text-align: left; color: var(--ink); cursor: pointer;
-            background: var(--card); border: 1px solid var(--line);
-            border-radius: 10px; position: relative; overflow: hidden;
-            transition: background .35s, border-color .35s, transform .45s var(--ease-out), opacity .35s;
-        }
-        .workflow-step:hover { background: var(--card-2); border-color: rgba(255,92,28,.42); transform: translateX(4px); }
-        .workflow-step[aria-pressed="true"] {
-            background: #1a1715; border-color: rgba(255,92,28,.72);
-            box-shadow: inset 3px 0 0 var(--ember);
-        }
-        .workflow-step img {
-            width: 76px; height: 58px; display: block; object-fit: cover;
-            border-radius: 5px; background: #0b0b0d;
-            transition: transform .55s var(--ease-out), filter .35s;
-        }
-        .workflow-step:hover img, .workflow-step[aria-pressed="true"] img { transform: scale(1.035); }
-        .workflow-step:not([aria-pressed="true"]) img { filter: saturate(.78); }
-        .workflow-step-text { min-width: 0; }
-        .workflow-step-number {
-            display: block; color: var(--ember-2);
-            font: 600 .55rem var(--font-mono); letter-spacing: .14em; margin-bottom: 3px;
-        }
-        .workflow-step-title {
-            display: block; font: 700 .82rem var(--font-display);
-            text-transform: uppercase; letter-spacing: .04em;
-        }
-        .workflow-step-arrow { color: var(--deep-smoke); font-size: 1rem; transition: color .3s, transform .3s; }
-        .workflow-step[aria-pressed="true"] .workflow-step-arrow { color: var(--safety); transform: translateX(2px); }
-        .workflow-step:focus-visible { outline: 2px solid var(--safety); outline-offset: 3px; }
-        @media (max-width: 1000px) {
-            .workflow-explorer { grid-template-columns: minmax(0, 1.2fr) minmax(245px, .8fr); }
-            .workflow-feature { min-height: 480px; }
-            .workflow-feature-media { min-height: 260px; }
-            .workflow-step { grid-template-columns: 62px minmax(0,1fr) 14px; gap: 10px; }
-            .workflow-step img { width: 62px; height: 52px; }
-        }
-        @media (max-width: 820px) {
-            .workflow-explorer { grid-template-columns: 1fr; }
-            .workflow-feature { min-height: 0; }
-            .workflow-feature-media { min-height: 0; aspect-ratio: 16 / 10; }
-            .workflow-feature-media img { max-height: none; }
-            .workflow-steps {
-                flex-direction: row; overflow-x: auto; padding: 2px 2px 12px;
-                scroll-snap-type: x mandatory; scrollbar-width: thin;
-            }
-            .workflow-step {
-                flex: 0 0 min(230px, 72vw); min-height: 72px;
-                scroll-snap-align: start;
-            }
-            .workflow-step:hover { transform: translateY(-3px); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .workflow-feature-media img, .workflow-feature-copy, .workflow-step,
-            .workflow-step img, .workflow-step-arrow { transition: none !important; }
-        }
-
-        /* ── KNOWLEDGE ── */
+        /* ── THREE-COLUMN DARK WORKFLOW ── */
+#workflow{background:#0B0D11;color:#f5f5f4;overflow:hidden}#workflow .section-desc{color:#aeb4bf}
+.workflow-explorer{max-width:1480px;margin:28px auto 0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr) minmax(260px,.76fr);gap:clamp(18px,2.1vw,34px);align-items:stretch}
+.workflow-feature{display:contents}
+.workflow-feature-media{grid-column:1;grid-row:1;min-width:0;min-height:590px;position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;padding:1px;border:1px solid rgba(255,107,0,.55);border-radius:20px;background:radial-gradient(ellipse at 50% 48%,rgba(255,107,0,.14),transparent 55%),radial-gradient(ellipse at 50% 100%,rgba(255,179,71,.08),transparent 44%),#101319;box-shadow:0 0 0 1px rgba(255,107,0,.08),0 18px 70px rgba(255,107,0,.09),0 0 46px rgba(255,107,0,.07)}
+.workflow-feature-media:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(rgba(255,255,255,.22) .65px,transparent .65px);background-size:17px 17px}
+.workflow-feature-media:after{content:'';position:absolute;inset:12px;pointer-events:none;border:1px solid rgba(255,255,255,.07);border-radius:12px;box-shadow:inset 0 0 55px rgba(255,107,0,.04)}
+.workflow-feature-media img{position:absolute;z-index:1;inset:0;width:100%;height:100%;max-height:510px;object-fit:contain;padding:clamp(28px,4vw,56px);filter:drop-shadow(0 0 18px rgba(255,107,0,.2)) drop-shadow(0 12px 30px rgba(0,0,0,.45));will-change:transform,opacity,filter}
+.workflow-feature-number{z-index:4;left:28px;top:28px;color:#fff;font:700 .76rem var(--font-mono);letter-spacing:.12em;background:rgba(8,10,14,.86);border:1px solid rgba(255,107,0,.45);border-radius:6px;padding:9px 12px}
+.workflow-visual-stage{position:absolute;z-index:4;right:28px;top:28px;color:#ff9a43;font:700 .62rem var(--font-mono);letter-spacing:.18em;background:rgba(8,10,14,.82);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:9px 12px}
+.workflow-feature-copy{grid-column:2;grid-row:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(12px,1.5vw,24px) 0}
+.workflow-feature-copy>*{opacity:1;transform:translate(0,0)}
+.workflow-feature-copy.is-changing>*{animation:wfTextOut .18s ease-in both}
+.workflow-feature-copy.is-entering>*{animation:wfTextIn .48s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--stagger,0)*40ms)}
+@keyframes wfTextOut{to{opacity:0;transform:translate(-18px,-20px);filter:blur(2px)}}@keyframes wfTextIn{from{opacity:0;transform:translateX(40px);filter:blur(3px)}to{opacity:1;transform:translateX(0);filter:blur(0)}}
+.workflow-feature-kicker{color:#ff8a2b;font:700 .64rem var(--font-mono);letter-spacing:.16em;margin-bottom:24px}
+.workflow-feature-kicker:before{content:'●';margin-right:9px;color:#ff6b00;text-shadow:0 0 12px #ff6b00}
+.workflow-feature-title{color:#f7f7f5;font:800 clamp(2.05rem,4.1vw,4rem)/.96 var(--font-display);letter-spacing:-.035em;text-transform:uppercase;margin:0 0 18px}
+.workflow-feature-pill{align-self:flex-start;color:#f4f4f2;font:600 .67rem var(--font-mono);padding:9px 13px;margin-bottom:25px;border:1px solid rgba(255,107,0,.36);border-radius:999px;background:rgba(255,107,0,.085)}
+.workflow-feature-desc{color:#c5cad2;font-size:clamp(.84rem,1vw,.96rem);line-height:1.9;max-width:490px;margin:0 0 30px}
+.workflow-feature-meta{display:flex;flex-wrap:wrap;gap:9px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
+.workflow-meta-chip{display:inline-flex;align-items:center;gap:7px;color:#dce0e6;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);border-radius:7px;padding:9px 11px;font:500 .59rem var(--font-mono);line-height:1.45}
+.workflow-meta-chip strong{color:#ff9a43}
+.workflow-steps{grid-column:3;grid-row:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.workflow-step{width:100%;min-width:0;min-height:78px;display:grid;grid-template-columns:82px minmax(0,1fr) 18px;align-items:center;gap:13px;padding:9px 13px 9px 9px;text-align:left;color:#f5f5f4;cursor:pointer;background:#11151c;border:1px solid rgba(255,255,255,.09);border-radius:11px;position:relative;overflow:hidden;isolation:isolate;transition:background .32s,border-color .32s,transform .42s cubic-bezier(.16,1,.3,1),box-shadow .32s}
+.workflow-step:before{content:'';position:absolute;z-index:-1;inset:0;opacity:0;background:radial-gradient(ellipse at 0 50%,rgba(255,107,0,.17),transparent 68%);transition:opacity .32s}
+.workflow-step:hover{background:#171b23;border-color:rgba(255,107,0,.48);transform:translateX(-3px)}
+.workflow-step[aria-pressed=true]{background:#1b1714;border-color:#ff6b00;box-shadow:0 0 0 1px rgba(255,107,0,.25),0 0 26px rgba(255,107,0,.13),inset 3px 0 0 #ff6b00;transform:scale(1.02)}
+.workflow-step[aria-pressed=true]:before,.workflow-step:hover:before{opacity:1}
+.workflow-step img{width:82px;height:58px;object-fit:cover;border-radius:6px;background:#0b0d11;border:1px solid rgba(255,255,255,.08);transition:transform .45s cubic-bezier(.16,1,.3,1),filter .3s}
+.workflow-step:hover img,.workflow-step[aria-pressed=true] img{transform:scale(1.045)}.workflow-step:not([aria-pressed=true]) img{filter:saturate(.82) brightness(.88)}
+.workflow-step-number{display:block;color:#ff9746;font:700 .58rem var(--font-mono);letter-spacing:.14em;margin-bottom:4px}.workflow-step-title{display:block;color:#f5f5f4;font:700 .76rem/1.25 var(--font-display);text-transform:uppercase}
+.workflow-step-arrow{color:#8a929e;font-size:1.1rem;transition:color .3s,transform .3s}.workflow-step[aria-pressed=true] .workflow-step-arrow{color:#ff9a43;transform:translateX(3px)}.workflow-step:focus-visible{outline:2px solid #ff9a43;outline-offset:3px}
+.workflow-ripple{position:absolute;z-index:0;width:12px;height:12px;border-radius:50%;pointer-events:none;background:rgba(255,107,0,.28);transform:translate(-50%,-50%) scale(0);animation:wfRipple .58s ease-out forwards}@keyframes wfRipple{to{transform:translate(-50%,-50%) scale(18);opacity:0}}
+.workflow-flash{position:absolute;z-index:3;inset:15%;pointer-events:none;opacity:0;border-radius:50%;background:radial-gradient(circle,rgba(255,151,64,.3),rgba(255,107,0,.1) 34%,transparent 70%);filter:blur(12px)}
+.workflow-feature-media.is-animating .workflow-flash{animation:wfFlash .72s ease-out both}@keyframes wfFlash{0%{opacity:0;transform:scale(.45)}24%{opacity:.9}100%{opacity:0;transform:scale(1.45)}}
+.workflow-spark{position:absolute;z-index:3;width:3px;height:3px;border-radius:50%;pointer-events:none;background:#ffc078;box-shadow:0 0 8px 2px rgba(255,107,0,.8);animation:wfSpark .68s ease-out forwards}@keyframes wfSpark{0%{opacity:0;transform:translate(0,0) scale(.4)}18%{opacity:1}100%{opacity:0;transform:translate(var(--spark-x),var(--spark-y)) scale(0)}}
+@media(max-width:1180px){.workflow-explorer{grid-template-columns:minmax(0,1fr) minmax(260px,.92fr);grid-template-areas:"visual steps" "copy steps"}.workflow-feature-media{grid-area:visual;min-height:420px}.workflow-feature-copy{grid-area:copy;padding:12px 8px 20px}.workflow-steps{grid-area:steps}}
+@media(max-width:760px){.workflow-explorer{grid-template-columns:1fr;grid-template-areas:"visual" "copy" "steps";gap:18px}.workflow-feature-media{min-height:0;aspect-ratio:1/1.02}.workflow-feature-media img{max-height:none;padding:42px 28px}.workflow-feature-copy{padding:18px 6px 22px}.workflow-feature-kicker{margin-bottom:16px}.workflow-feature-title{font-size:clamp(2.3rem,12vw,3.5rem)}.workflow-steps{gap:8px}.workflow-step{min-height:72px;grid-template-columns:76px minmax(0,1fr) 18px}.workflow-step img{width:76px;height:54px}}
+@media(max-width:420px){.workflow-feature-number{left:16px;top:16px}.workflow-visual-stage{right:16px;top:16px}.workflow-feature-number,.workflow-visual-stage{font-size:.55rem;padding:7px 9px}.workflow-step{grid-template-columns:66px minmax(0,1fr) 16px;gap:9px}.workflow-step img{width:66px;height:50px}}
+@media(prefers-reduced-motion:reduce){.workflow-feature-media img,.workflow-feature-copy>*,.workflow-step,.workflow-step img,.workflow-step-arrow,.workflow-ripple,.workflow-spark,.workflow-flash{animation:none!important;transition:none!important}}
+/* ── KNOWLEDGE ── */
         .knowledge-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
         .knowledge-visual {
             background: var(--card); border: 1px solid var(--line);
@@ -1755,14 +1671,14 @@
     <div class="workflow-explorer reveal reveal-d2" id="workflowExplorer">
         <div class="workflow-feature" aria-live="polite" aria-atomic="true">
             <div class="workflow-feature-media">
-                <span class="workflow-feature-number" id="workflowFeatureNumber">01 / 06</span>
+                <span class="workflow-feature-number" id="workflowFeatureNumber">01 / 06</span><span class="workflow-visual-stage" id="workflowVisualStage">ETAPA 01</span><span class="workflow-flash" aria-hidden="true"></span>
                 <img id="workflowFeatureImage" class="is-visible" src="images/flujo/import.webp" alt="Import artwork stage">
             </div>
             <div class="workflow-feature-copy" id="workflowFeatureCopy">
                 <div class="workflow-feature-kicker" data-en="Stage 01" data-es="Etapa 01">Stage 01</div>
                 <h3 class="workflow-feature-title" data-en="Import" data-es="Importar">Import</h3>
                 <p class="workflow-feature-desc" data-en="Load PostScript (.ps) or PDF/X-4 files with named spot or process-color (CMYK) channels. EPS is not supported — export from Illustrator as PDF/X-4 or .ps first." data-es="Carga archivos PostScript (.ps) o PDF/X-4 con tintas con nombre, spot o de proceso (CMYK). EPS no es compatible: exporta desde Illustrator como PDF/X-4 o .ps.">Load PostScript (.ps) or PDF/X-4 files with named spot or process-color (CMYK) channels. EPS is not supported — export from Illustrator as PDF/X-4 or .ps first.</p>
-            </div>
+            <div class="workflow-feature-pill" id="workflowFeaturePill">01 · Importar / Import</div><div class="workflow-feature-meta" id="workflowFeatureMeta"><span class="workflow-meta-chip"><strong>✓</strong> Formatos: .ps, .pdf/x-4</span><span class="workflow-meta-chip"><strong>●●●●</strong> CMYK / Spot</span></div>
         </div>
         <div class="workflow-steps" role="group" aria-label="Workflow stages">
             <button class="workflow-step" type="button" data-step="0" data-image="images/flujo/import.webp" data-en-title="Import" data-es-title="Importar" data-en-desc="Load PostScript (.ps) or PDF/X-4 files with named spot or process-color (CMYK) channels. EPS is not supported — export from Illustrator as PDF/X-4 or .ps first." data-es-desc="Carga archivos PostScript (.ps) o PDF/X-4 con tintas con nombre, spot o de proceso (CMYK). EPS no es compatible: exporta desde Illustrator como PDF/X-4 o .ps." aria-pressed="true">
@@ -3126,65 +3042,20 @@ applyLanguageImages();
 </script>
 
 
-// ══════════════ WORKFLOW EXPLORER ══════════════
-(function () {
-    const root = document.getElementById('workflowExplorer');
-    if (!root) return;
-    const buttons = Array.from(root.querySelectorAll('.workflow-step'));
-    const image = document.getElementById('workflowFeatureImage');
-    const number = document.getElementById('workflowFeatureNumber');
-    const copy = document.getElementById('workflowFeatureCopy');
-    if (!buttons.length || !image || !number || !copy) return;
-    let activeIndex = 0;
-    let changeToken = 0;
-
-    function render(index, animate) {
-        const button = buttons[index];
-        if (!button) return;
-        activeIndex = index;
-        buttons.forEach(function (item, i) {
-            item.setAttribute('aria-pressed', String(i === index));
-        });
-        const lang = document.documentElement.lang === 'es' ? 'es' : 'en';
-        const token = ++changeToken;
-        const nextImage = button.dataset.image;
-        const nextTitle = button.dataset[lang + 'Title'];
-        const nextDesc = button.dataset[lang + 'Desc'];
-        const updateCopy = function () {
-            if (token !== changeToken) return;
-            number.textContent = String(index + 1).padStart(2, '0') + ' / 06';
-            copy.querySelector('.workflow-feature-kicker').textContent =
-                (lang === 'es' ? 'Etapa ' : 'Stage ') + String(index + 1).padStart(2, '0');
-            copy.querySelector('.workflow-feature-title').textContent = nextTitle;
-            copy.querySelector('.workflow-feature-desc').textContent = nextDesc;
-            copy.classList.remove('is-changing');
-            image.classList.remove('is-visible');
-            window.setTimeout(function () {
-                if (token !== changeToken) return;
-                image.src = nextImage;
-                image.alt = (lang === 'es' ? 'Ilustración de la etapa: ' : 'Illustration for stage: ') + nextTitle;
-                requestAnimationFrame(function () { image.classList.add('is-visible'); });
-            }, animate ? 90 : 0);
-        };
-        if (animate) {
-            copy.classList.add('is-changing');
-            window.setTimeout(updateCopy, 180);
-        } else {
-            updateCopy();
-        }
-    }
-    buttons.forEach(function (button, index) {
-        button.addEventListener('click', function () {
-            if (index === activeIndex) return;
-            render(index, true);
-        });
-    });
-    const languageObserver = new MutationObserver(function () {
-        render(activeIndex, false);
-    });
-    languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    render(0, false);
-})();
+// ══════════════ WORKFLOW EXPLORER · SPRING TRANSITIONS ══════════════
+(function(){
+const root=document.getElementById('workflowExplorer');if(!root)return;
+const buttons=Array.from(root.querySelectorAll('.workflow-step')),visual=root.querySelector('.workflow-feature-media'),image=document.getElementById('workflowFeatureImage'),number=document.getElementById('workflowFeatureNumber'),stage=document.getElementById('workflowVisualStage'),copy=document.getElementById('workflowFeatureCopy'),title=copy.querySelector('.workflow-feature-title'),kicker=copy.querySelector('.workflow-feature-kicker'),desc=copy.querySelector('.workflow-feature-desc'),pill=document.getElementById('workflowFeaturePill'),meta=document.getElementById('workflowFeatureMeta');
+if(!buttons.length||!visual||!image||!copy)return;
+let active=0,token=0;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),lang=()=>document.documentElement.lang==='es'?'es':'en';
+function spring(){const m=1,k=100,c=15,w=Math.sqrt(k/m),z=c/(2*Math.sqrt(k*m)),wd=w*Math.sqrt(1-z*z),a=[];for(let i=0;i<=22;i++){const t=i/22*.55,e=Math.exp(-z*w*t),r=e*(Math.cos(wd*t)+(z/Math.sqrt(1-z*z))*Math.sin(wd*t)),p=1-r;a.push({transform:'translateX('+(120*r)+'px) scale('+(0.975+.025*p)+')',opacity:String(Math.max(0,Math.min(1,p*1.18))),filter:'blur('+Math.max(0,6*r)+'px)'});}return a;}
+function setText(btn,i,animate,id){const l=lang(),n=String(i+1).padStart(2,'0'),name=btn.dataset[l+'Title'];function fill(){if(id!==token)return;number.textContent=n+' / 06';stage.textContent=(l==='es'?'ETAPA ':'STAGE ')+n;kicker.textContent=(l==='es'?'ETAPA ':'STAGE ')+n;title.textContent=name.toLocaleUpperCase(l);pill.textContent=n+' · '+(l==='es'?name+' / '+btn.dataset.enTitle:btn.dataset.enTitle);desc.textContent=btn.dataset[l+'Desc'];const lines=(btn.dataset[l+'Meta']||'').split('|');meta.replaceChildren();lines.forEach((v,j)=>{const s=document.createElement('span'),b=document.createElement('strong');s.className='workflow-meta-chip';b.textContent=j?'●':'✓';s.append(b,document.createTextNode(' '+v));meta.appendChild(s);});copy.classList.remove('is-changing');if(animate&&!reduced.matches){copy.classList.add('is-entering');Array.from(copy.children).forEach((el,j)=>el.style.setProperty('--stagger',j));setTimeout(()=>{if(id===token)copy.classList.remove('is-entering');},750);}else copy.classList.remove('is-entering');}if(animate&&!reduced.matches){copy.classList.remove('is-entering');copy.classList.add('is-changing');setTimeout(fill,180);}else fill();}
+function sparks(){const r=visual.getBoundingClientRect();for(let i=0;i<9;i++){const s=document.createElement('i');s.className='workflow-spark';s.style.left=24+Math.random()*52+'%';s.style.top=24+Math.random()*52+'%';s.style.setProperty('--spark-x',(Math.random()-.5)*Math.min(r.width*.34,130)+'px');s.style.setProperty('--spark-y',(Math.random()-.5)*Math.min(r.height*.34,130)+'px');visual.appendChild(s);s.addEventListener('animationend',()=>s.remove(),{once:true});}}
+function render(i,animate,source){const btn=buttons[i];if(!btn)return;active=i;const id=++token;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));if(source&&!reduced.matches){const r=document.createElement('span');r.className='workflow-ripple';r.style.left=source.clientWidth/2+'px';r.style.top=source.clientHeight/2+'px';source.appendChild(r);r.addEventListener('animationend',()=>r.remove(),{once:true});}
+function enter(){if(id!==token)return;image.src=btn.dataset.image;image.alt=(lang()==='es'?'Ilustración de la etapa: ':'Illustration for stage: ')+btn.dataset[lang()+'Title'];if(animate&&!reduced.matches&&image.animate){visual.classList.add('is-animating');image.animate(spring(),{duration:550,easing:'linear',fill:'forwards'}).onfinish=()=>{if(id!==token)return;image.style.transform='translateX(0) scale(1)';image.style.opacity='1';image.style.filter='';visual.classList.remove('is-animating');};sparks();setTimeout(()=>{if(id===token)visual.classList.remove('is-animating');},760);}else{image.style.transform='none';image.style.opacity='1';image.style.filter='';visual.classList.remove('is-animating');}setText(btn,i,animate,id);}
+if(animate&&!reduced.matches&&image.animate)image.animate([{transform:'translateX(0)',opacity:1,filter:'blur(0px)'},{transform:'translateX(-100px)',opacity:0,filter:'blur(4px)'}],{duration:170,easing:'cubic-bezier(.55,0,1,.45)',fill:'forwards'}).onfinish=enter;else enter();}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>{if(i!==active)render(i,true,b);}));new MutationObserver(()=>render(active,false)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});render(0,false);
+})();;
 
 </body>
 </html>
