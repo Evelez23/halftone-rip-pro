@@ -781,6 +781,12 @@
         .knowledge-item-icon { font-size: 1.5rem; flex-shrink: 0; }
         .knowledge-item-text { font: 500 .72rem var(--font-mono); color: var(--ink); }
         .knowledge-item-text small { display: block; color: var(--smoke); font-size: .6rem; margin-top: 3px; line-height: 1.6; }
+        .knowledge-library-visual { padding: clamp(14px, 2vw, 24px); gap: 18px; overflow: hidden; }
+        .knowledge-library-image { background: #111318; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; line-height: 0; }
+        .knowledge-library-image img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: contain; }
+        .knowledge-library-caption { padding: 2px 4px 4px; }
+        .knowledge-library-kicker { color: var(--ember); font: 600 .62rem var(--font-mono); letter-spacing: .12em; }
+        .knowledge-library-caption p { margin: 8px 0 0; color: var(--smoke); font-size: .86rem; line-height: 1.65; }
 
         /* ── FEATURES ── */
         .features-grid {
@@ -1727,34 +1733,13 @@
             </div>
         </div>
         <div class="reveal reveal-d2">
-            <div class="knowledge-visual">
-                <div class="knowledge-item">
-                    <span class="knowledge-item-icon">📚</span>
-                    <div class="knowledge-item-text">
-                        <span data-en="Import ASE Color Libraries" data-es="Importa Bibliotecas de Color ASE">Import ASE Color Libraries</span>
-                        <small data-en="Load any brand or team library — or build your own palette" data-es="Carga cualquier biblioteca de marca o equipo, o crea tu propia paleta">Load any brand or team library — or build your own palette</small>
-                    </div>
-                </div>
-                <div class="knowledge-item">
-                    <span class="knowledge-item-icon">🎨</span>
-                    <div class="knowledge-item-text">
-                        <span data-en="Create Your Own Production Colors" data-es="Crea Tus Propios Colores de Producción">Create Your Own Production Colors</span>
-                        <small data-en="Build a library that matches your shop's exact workflow" data-es="Construye una biblioteca que coincida con el flujo exacto de tu taller">Build a library that matches your shop's exact workflow</small>
-                    </div>
-                </div>
-                <div class="knowledge-item">
-                    <span class="knowledge-item-icon">🔄</span>
-                    <div class="knowledge-item-text">
-                        <span data-en="Share Libraries Across Teams" data-es="Comparte Bibliotecas entre Equipos">Share Libraries Across Teams</span>
-                        <small data-en="Consistency across operators, shifts, and locations" data-es="Consistencia entre operadores, turnos y ubicaciones">Consistency across operators, shifts, and locations</small>
-                    </div>
-                </div>
-                <div class="knowledge-item">
-                    <span class="knowledge-item-icon">✓</span>
-                    <div class="knowledge-item-text">
-                        <span data-en="Keep Your Workflow Consistent" data-es="Mantén Tu Flujo Consistente">Keep Your Workflow Consistent</span>
-                        <small data-en="Same colors, same names, same results — every time" data-es="Mismos colores, mismos nombres, mismos resultados — siempre">Same colors, same names, same results — every time</small>
-                    </div>
+            <div class="knowledge-visual knowledge-library-visual">
+                <div class="knowledge-library-image"
+                     data-slot="knowledge-library"
+                     data-alt="HRP production color library / Biblioteca de colores de producción HRP"></div>
+                <div class="knowledge-library-caption">
+                    <span class="knowledge-library-kicker" data-en="HRP · COLOR LIBRARY" data-es="HRP · BIBLIOTECA DE COLORES">HRP · COLOR LIBRARY</span>
+                    <p data-en="Import, organize and reuse the color libraries your shop depends on." data-es="Importa, organiza y reutiliza las bibliotecas de colores de las que depende tu taller.">Import, organize and reuse the color libraries your shop depends on.</p>
                 </div>
             </div>
         </div>
@@ -2611,6 +2596,7 @@ const IMAGES = {
         'gal-compare':      'images/Detect Knockout in.jpg',
         'story-integrity':  'images/Visual Integrity-Recuperado.jpg',
         'story-comparison': 'images/Detect Knockout in.jpg',
+        'knowledge-library':  'images/paleta in.jpg',
     },
     es: {
         'hero-main':        'imagenes/RIP & Separaciones.png',
@@ -2631,6 +2617,7 @@ const IMAGES = {
         'gal-compare':      'imagenes/Detect Knockout.jpg',
         'story-integrity':  'imagenes/Visual Integrity.jpg',
         'story-comparison': 'imagenes/Detect Knockout.jpg',
+        'knowledge-library':  'imagenes/paleta es.jpg',
     }
 };
 
