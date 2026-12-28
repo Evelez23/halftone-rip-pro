@@ -3057,6 +3057,7 @@ function enter(){if(id!==token)return;image.src=btn.dataset.image;image.alt=(lan
 if(animate&&!reduced.matches&&image.animate)image.animate([{transform:'translateX(0)',opacity:1,filter:'blur(0px)'},{transform:'translateX(-100px)',opacity:0,filter:'blur(4px)'}],{duration:170,easing:'cubic-bezier(.55,0,1,.45)',fill:'forwards'}).onfinish=enter;else enter();}
 buttons.forEach((b,i)=>b.addEventListener('click',()=>{if(i!==active)render(i,true,b);}));new MutationObserver(()=>render(active,false)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});render(0,false);
 })();;
+</script>
 
 </body>
 </html>
