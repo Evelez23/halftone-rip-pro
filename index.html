@@ -2573,24 +2573,6 @@ langSpans.forEach(function (s) {
     });
 });
 
-// ══════════════ VIDEO EMBED ══════════════
-const VIDEO_URL = '';
-function loadVideo() {
-    if (!VIDEO_URL) return;
-    const iframe = document.getElementById('videoIframe');
-    const placeholder = document.getElementById('videoPlaceholder');
-    iframe.src = VIDEO_URL;
-    iframe.style.display = 'block';
-    placeholder.style.display = 'none';
-}
-const playTrigger = document.querySelector('.play-btn');
-if (playTrigger) {
-    playTrigger.addEventListener('click', loadVideo);
-    playTrigger.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); loadVideo(); }
-    });
-}
-
 // ══════════════ IMAGES — pega aquí la ruta (o URL) de cada captura. Vacío = se ve el marco. ══════════════
 const IMAGES = {
     en: {
