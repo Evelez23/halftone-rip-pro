@@ -788,6 +788,15 @@
         .knowledge-library-kicker { color: var(--ember); font: 600 .62rem var(--font-mono); letter-spacing: .12em; }
         .knowledge-library-caption p { margin: 8px 0 0; color: var(--smoke); font-size: .86rem; line-height: 1.65; }
 
+        /* ── HRP VIDEO TOUR ── */
+        #video-tour { background: #0B0D11; }
+        .hrp-video-wrap { max-width: 1120px; margin: 46px auto 0; }
+        .hrp-video-frame { position: relative; overflow: hidden; background: #050608; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; box-shadow: 0 24px 80px rgba(0,0,0,.35); }
+        .hrp-video-frame video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #050608; }
+        .hrp-video-meta { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 16px; color: var(--smoke); font: 500 .62rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+        .hrp-video-meta strong { color: var(--ember-2); font-weight: 600; }
+        @media(max-width:600px){.hrp-video-frame{border-radius:10px}.hrp-video-meta{align-items:flex-start;flex-direction:column;gap:6px}}
+        
         /* ── FEATURES ── */
         .features-grid {
             display: grid; grid-template-columns: repeat(3, 1fr);
@@ -1985,6 +1994,29 @@
     </div>
 </section>
 
+<section class="section alt" id="video-tour">
+    <div class="reveal">
+        <div class="eyebrow" data-en="Product Walkthrough" data-es="Recorrido por el Producto">Product Walkthrough</div>
+        <h2 class="section-h2">
+            <span data-en="See How" data-es="Descubre Cómo">See How</span><br>
+            <span class="em" data-en="HRP Works." data-es="Funciona HRP.">HRP Works.</span>
+        </h2>
+        <p class="section-desc" data-en="Take a closer look at Halftone RIP Pro and the tools that help you review your screen-printing work before production." data-es="Conoce más de cerca Halftone RIP Pro y las herramientas que te ayudan a revisar tus trabajos de serigrafía antes de producción.">Take a closer look at Halftone RIP Pro and the tools that help you review your screen-printing work before production.</p>
+    </div>
+    <div class="hrp-video-wrap reveal reveal-d1">
+        <div class="hrp-video-frame">
+            <video id="hrpProductVideo" controls playsinline preload="metadata" poster="videos/HRP-Cover.jpg">
+                <source src="videos/HRP%20IN.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+            </video>
+        </div>
+        <div class="hrp-video-meta">
+            <strong data-en="Halftone RIP Pro · Product overview" data-es="Halftone RIP Pro · Presentación del producto">Halftone RIP Pro · Product overview</strong>
+            <span data-en="English / Spanish" data-es="Inglés / Español">English / Spanish</span>
+        </div>
+    </div>
+</section>
+
 <section class="section" id="roadmap">
     <div class="reveal">
         <div class="eyebrow" data-en="Current Version" data-es="Versión Actual">Current Version</div>
@@ -2545,6 +2577,15 @@ const _setLanguage = setLanguage;
 setLanguage = function (lang) {
     _setLanguage(lang);
     if (window.applyLanguageImages) window.applyLanguageImages();
+    const productVideo = document.getElementById('hrpProductVideo');
+    if (productVideo) {
+        const nextVideo = lang === 'es' ? 'videos/HRP.mp4' : 'videos/HRP%20IN.mp4';
+        if (!productVideo.querySelector('source').getAttribute('src').includes(nextVideo)) {
+            productVideo.pause();
+            productVideo.querySelector('source').setAttribute('src', nextVideo);
+            productVideo.load();
+        }
+    }
     document.title = SEO[lang].title;
     const md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', SEO[lang].desc);
