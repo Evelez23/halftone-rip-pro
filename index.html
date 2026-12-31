@@ -474,6 +474,13 @@
             font: 500 .52rem var(--font-mono); letter-spacing: .13em;
         }
 
+        @media (max-width: 640px) {
+            .local-flow { grid-template-columns: 1fr; justify-items: center; gap: 8px; padding: 16px 12px; }
+            .local-flow-step { align-items: center; text-align: center; }
+            .local-flow-arrow { transform: rotate(90deg); line-height: 1; }
+            .local-flow-note { font-size: .48rem; letter-spacing: .09em; }
+        }
+
         /* ── PROBLEM / TERMINAL ── */
         .problem-layout { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
         .problem-terminal {
