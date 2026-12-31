@@ -457,6 +457,23 @@
             letter-spacing: .1em; text-align: center; display: block; margin-top: 6px;
         }
 
+        /* ── LOCAL PROCESSING ── */
+        .local-flow {
+            display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+            align-items: center; gap: 10px; margin: 18px 0 0; padding: 18px 14px;
+            border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
+            background: linear-gradient(110deg, rgba(255,255,255,.025), rgba(255,255,255,0));
+        }
+        .local-flow-step { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+        .local-flow-index { color: var(--ember-2); font: 500 .52rem var(--font-mono); letter-spacing: .12em; }
+        .local-flow-step strong { color: var(--ink); font: 700 .72rem var(--font-mono); line-height: 1.35; }
+        .local-flow-step small { color: var(--deep-smoke); font-size: .62rem; line-height: 1.4; }
+        .local-flow-arrow { color: var(--ember); font: 500 1.1rem var(--font-mono); }
+        .local-flow-note {
+            margin-top: 13px; color: var(--smoke); text-align: center;
+            font: 500 .52rem var(--font-mono); letter-spacing: .13em;
+        }
+
         /* ── PROBLEM / TERMINAL ── */
         .problem-layout { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
         .problem-terminal {
@@ -1823,16 +1840,36 @@
             </div>
         </div>
         <div class="feature-card-img reveal reveal-d3">
-            <div class="feature-badge" data-en="Offline" data-es="Offline">Offline</div>
-            <h3 data-en="100% Local Processing" data-es="Procesamiento 100% Local">100% Local Processing</h3>
-            <p data-en="No cloud. No uploads. No subscriptions. Your files never leave your machine." data-es="Sin nube. Sin subidas. Sin suscripciones. Tus archivos nunca salen de tu máquina.">No cloud. No uploads. No subscriptions. Your files never leave your machine.</p>
-            <div class="img-frame" data-slot="feat-offline" data-size="1200×750">
+            <div class="feature-badge" data-en="Offline" data-es="Sin conexión">Offline</div>
+            <h3 data-en="Your files stay on your machine." data-es="Tus archivos permanecen en tu equipo.">Your files stay on your machine.</h3>
+            <p data-en="HRP processes your production files directly on your computer. No cloud processing. No production files uploaded." data-es="HRP procesa tus archivos de producción directamente en tu computadora. Sin procesamiento en la nube. Sin subir archivos de producción.">HRP processes your production files directly on your computer. No cloud processing. No production files uploaded.</p>
+            <div class="img-frame" data-slot="feat-offline" data-size="1200×750" data-alt="Halftone RIP Pro local processing">
                 <div class="img-frame-placeholder">
-                    <div class="frame-icon">🔒</div>
-                    <div class="frame-label" data-en="Local Processing · Offline" data-es="Procesamiento Local · Sin conexión">Local Processing · Offline</div>
-                    <div class="frame-hint" data-en="Screenshot of HRP running offline — no network indicator" data-es="Captura del HRP corriendo offline — sin indicador de red">Screenshot of HRP running offline — no network indicator</div>
+                    <div class="frame-icon">⌘</div>
+                    <div class="frame-label" data-en="Local Processing · Halftone RIP Pro" data-es="Procesamiento local · Halftone RIP Pro">Local Processing · Halftone RIP Pro</div>
+                    <div class="frame-hint" data-en="Production files are processed on this computer" data-es="Los archivos de producción se procesan en este equipo">Production files are processed on this computer</div>
                 </div>
             </div>
+            <div class="local-flow" aria-label="Local production file processing flow">
+                <div class="local-flow-step">
+                    <span class="local-flow-index">01</span>
+                    <strong data-en="Production file" data-es="Archivo de producción">Production file</strong>
+                    <small data-en="Opened on your PC" data-es="Se abre en tu PC">Opened on your PC</small>
+                </div>
+                <span class="local-flow-arrow" aria-hidden="true">→</span>
+                <div class="local-flow-step">
+                    <span class="local-flow-index">02</span>
+                    <strong>HRP</strong>
+                    <small data-en="Processed locally" data-es="Procesado localmente">Processed locally</small>
+                </div>
+                <span class="local-flow-arrow" aria-hidden="true">→</span>
+                <div class="local-flow-step">
+                    <span class="local-flow-index">03</span>
+                    <strong data-en="Separations &amp; exports" data-es="Separaciones y exportaciones">Separations &amp; exports</strong>
+                    <small data-en="Saved on your PC" data-es="Se guardan en tu PC">Saved on your PC</small>
+                </div>
+            </div>
+            <div class="local-flow-note" data-en="LOCAL PROCESSING · YOUR FILES · YOUR CONTROL" data-es="PROCESAMIENTO LOCAL · TUS ARCHIVOS · TU CONTROL">LOCAL PROCESSING · YOUR FILES · YOUR CONTROL</div>
         </div>
     </div>
 </section>
@@ -2548,7 +2585,7 @@ const IMAGES = {
         'feat-check':       'images/Visual Integrity-Recuperado.jpg',
         'feat-halftone':    'images/Halftone Settings.png',
         'feat-analysis':    'images/Detect Knockout in.jpg',
-        'feat-offline':     'images/save mode.png',
+        'feat-offline':     'images/Local processing.png',
         'gal-separation':   'images/RIP & Separations.png',
         'gal-layers':       'images/Processed Separations2.png',
         'gal-diff':         'images/Visual Integrity-Recuperado.jpg',
@@ -2569,7 +2606,7 @@ const IMAGES = {
         'feat-check':       'imagenes/Visual Integrity.jpg',
         'feat-halftone':    'imagenes/Configuración de Semitono.png',
         'feat-analysis':    'imagenes/Detect Knockout.jpg',
-        'feat-offline':     'imagenes/modo de descarga ZIPPDF.png',
+        'feat-offline':     'imagenes/Procesamiento local.png',
         'gal-separation':   'imagenes/RIP & Separaciones.png',
         'gal-layers':       'imagenes/Capas.png',
         'gal-diff':         'imagenes/Visual Integrity.jpg',
