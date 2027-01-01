@@ -1070,6 +1070,45 @@
             .feature-detail-foot { align-items:flex-start; flex-direction:column; }
         }
 
+        /* ── PRIVACY & CONTROL ── */
+        .trust-section { position:relative; overflow:hidden; }
+        .trust-section::before { content:''; position:absolute; width:520px; height:520px; right:-230px; top:4%; border-radius:50%; background:radial-gradient(circle,rgba(61,198,188,.075),transparent 68%); pointer-events:none; }
+        .trust-intro { position:relative; z-index:1; max-width:760px; }
+        .trust-intro .section-desc { max-width:620px; }
+        .trust-visual { position:relative; z-index:1; margin:70px 0 0 auto; max-width:940px; padding:24px 30px 18px; border:1px solid rgba(255,255,255,.14); background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.012)); }
+        .trust-visual-top,.trust-visual-foot { display:flex; align-items:center; justify-content:space-between; gap:16px; font:600 .58rem var(--font-mono); letter-spacing:.14em; color:var(--smoke); }
+        .trust-status { display:flex; align-items:center; gap:8px; color:var(--safety); }
+        .trust-status i { width:7px; height:7px; border-radius:50%; background:var(--safety); box-shadow:0 0 12px var(--safety); }
+        .trust-flow { display:grid; grid-template-columns:1fr 54px 1.15fr 54px 1fr; align-items:center; gap:12px; padding:40px 0 34px; }
+        .trust-flow-node { min-height:150px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:9px; border:1px solid var(--line); background:rgba(0,0,0,.16); text-align:center; }
+        .trust-flow-node svg { width:42px; height:42px; color:var(--smoke); }
+        .trust-flow-node strong { font:800 1.05rem var(--font-display); letter-spacing:.04em; }
+        .trust-flow-node small { font:600 .52rem var(--font-mono); letter-spacing:.12em; color:var(--smoke); }
+        .trust-flow-core { border-color:rgba(61,198,188,.42); background:rgba(61,198,188,.055); }
+        .trust-flow-core svg,.trust-flow-core strong { color:var(--safety); }
+        .trust-flow-link { display:flex; align-items:center; color:var(--safety); }
+        .trust-flow-link span { height:1px; flex:1; background:linear-gradient(90deg,rgba(61,198,188,.15),var(--safety)); }
+        .trust-flow-link b { font-size:1.35rem; font-weight:400; }
+        .trust-visual-foot { border-top:1px solid var(--line); padding-top:15px; color:var(--safety); font-size:.52rem; }
+        .trust-principles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:54px; row-gap:0; max-width:1080px; margin:58px auto 0; border-top:1px solid var(--line); }
+        .trust-principle { display:grid; grid-template-columns:42px minmax(0,1fr); gap:16px; padding:25px 0 27px; border-bottom:1px solid var(--line); }
+        .trust-number { padding-top:4px; color:var(--ember); font:600 .65rem var(--font-mono); letter-spacing:.08em; }
+        .trust-principle h3 { margin:0 0 8px; font:800 1.12rem var(--font-display); text-transform:uppercase; letter-spacing:.025em; }
+        .trust-principle p { margin:0; max-width:440px; color:var(--smoke); font-size:.84rem; line-height:1.75; }
+        @media (max-width:700px) {
+            .trust-visual { margin-top:48px; padding:19px 16px 15px; }
+            .trust-flow { grid-template-columns:1fr; gap:9px; padding:25px 0; }
+            .trust-flow-node { min-height:112px; }
+            .trust-flow-node svg { width:34px; height:34px; }
+            .trust-flow-link { height:18px; justify-content:center; transform:rotate(90deg); }
+            .trust-flow-link span { max-width:20px; }
+            .trust-principles { grid-template-columns:1fr; margin-top:42px; }
+        }
+        @media (max-width:420px) {
+            .trust-visual-foot { align-items:flex-start; flex-direction:column; gap:8px; }
+            .trust-principle { grid-template-columns:32px minmax(0,1fr); gap:12px; }
+        }
+
         /* ── SPECS ── */
         .specs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 64px; }
         .spec-cell {
@@ -2181,32 +2220,61 @@
         </div>
     </div>
 </section>
-<section class="section" id="trust">
-    <div class="reveal">
+<section class="section trust-section" id="trust">
+    <div class="trust-intro reveal">
         <div class="eyebrow" data-en="Privacy &amp; Control" data-es="Privacidad y Control">Privacy &amp; Control</div>
         <h2 class="section-h2">
             <span data-en="Your Files." data-es="Tus Archivos.">Your Files.</span><br>
             <span class="em" data-en="Your Computer." data-es="Tu Computadora.">Your Computer.</span><br>
             <span class="safe" data-en="Your Control." data-es="Tu Control.">Your Control.</span>
         </h2>
-        <p class="section-desc" data-en="Your production files never leave your machine. Here is exactly what local processing means for your shop." data-es="Tus archivos de producción nunca salen de tu equipo. Esto es exactamente lo que significa el procesamiento local para tu taller.">Your production files never leave your machine. Here is exactly what local processing means for your shop.</p>
+        <p class="section-desc" data-en="HRP processes production work on your Windows computer. Your artwork and separations stay local — while online support features remain clearly separate." data-es="HRP procesa los trabajos de producción en tu computadora con Windows. Tus diseños y separaciones permanecen localmente, mientras que las funciones auxiliares en línea se mantienen claramente separadas.">HRP processes production work on your Windows computer. Your artwork and separations stay local — while online support features remain clearly separate.</p>
     </div>
-    <div class="audience-grid reveal reveal-d2">
-        <div class="audience-card">
-            <h4 data-en="What stays on your PC" data-es="Lo que permanece en tu PC">What stays on your PC</h4>
-            <ul>
-                <li data-en="Jobs are processed locally on your Windows PC" data-es="Los trabajos se procesan localmente en tu PC con Windows">Jobs are processed locally on your Windows PC</li>
-                <li data-en="Production files are never uploaded to servers" data-es="Los archivos de producción nunca se suben a servidores">Production files are never uploaded to servers</li>
-                <li data-en="PDFs, separations and private file paths are not transmitted" data-es="Los PDF, separaciones y rutas de archivo privadas no se transmiten">PDFs, separations and private file paths are not transmitted</li>
-                <li data-en="Reports and auxiliary data never leave the machine without explicit authorization" data-es="Los informes y datos auxiliares no salen del equipo sin autorización explícita">Reports and auxiliary data never leave the machine without explicit authorization</li>
-                <li data-en="Core processing does not depend on a permanent internet connection" data-es="El procesamiento principal no depende de una conexión permanente a Internet">Core processing does not depend on a permanent internet connection</li>
-            </ul>
+
+    <div class="trust-visual reveal reveal-d2" aria-label="Local production workflow">
+        <div class="trust-visual-top">
+            <span data-en="LOCAL WORKFLOW" data-es="FLUJO LOCAL">LOCAL WORKFLOW</span>
+            <span class="trust-status"><i></i><span data-en="ON YOUR PC" data-es="EN TU PC">ON YOUR PC</span></span>
         </div>
-        <div class="audience-card">
-            <h4 data-en="An honest distinction" data-es="Una distinción honesta">An honest distinction</h4>
-            <p class="section-desc" style="margin:0 0 14px;" data-en="Local processing means your production files stay on your machine. It does not mean the application never communicates over the network." data-es="El procesamiento local significa que tus archivos de producción permanecen en tu equipo. No significa que la aplicación nunca se comunique por la red.">Local processing means your production files stay on your machine. It does not mean the application never communicates over the network.</p>
-            <p class="section-desc" style="margin:0;" data-en="Auxiliary features such as update checks or optional online services behave differently from the RIP engine. The processing of your jobs, separations and exports is always local." data-es="Las funciones auxiliares, como las comprobaciones de actualización o los servicios en línea opcionales, se comportan de forma distinta al motor RIP. El procesamiento de tus trabajos, separaciones y exportaciones siempre es local.">Auxiliary features such as update checks or optional online services behave differently from the RIP engine. The processing of your jobs, separations and exports is always local.</p>
+        <div class="trust-flow">
+            <div class="trust-flow-node">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 5h18l10 10v28H10zM28 5v11h10M16 25h16M16 32h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <strong data-en="Artwork" data-es="Diseño">Artwork</strong>
+                <small data-en="PDF / PS" data-es="PDF / PS">PDF / PS</small>
+            </div>
+            <div class="trust-flow-link" aria-hidden="true"><span></span><b>›</b></div>
+            <div class="trust-flow-node trust-flow-core">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="7" width="38" height="27" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M18 41h12M24 34v7M13 17h22M13 23h13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <strong>HRP</strong>
+                <small data-en="LOCAL PROCESSING" data-es="PROCESAMIENTO LOCAL">LOCAL PROCESSING</small>
+            </div>
+            <div class="trust-flow-link" aria-hidden="true"><span></span><b>›</b></div>
+            <div class="trust-flow-node">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="7" width="36" height="34" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13 16h22M13 23h22M13 30h22M13 36h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <strong data-en="Output" data-es="Salida">Output</strong>
+                <small data-en="SEPARATIONS" data-es="SEPARACIONES">SEPARATIONS</small>
+            </div>
         </div>
+        <div class="trust-visual-foot"><span data-en="PRODUCTION FILES DO NOT GO TO THE CLOUD" data-es="LOS ARCHIVOS DE PRODUCCIÓN NO VAN A LA NUBE">PRODUCTION FILES DO NOT GO TO THE CLOUD</span><span>01 — 03</span></div>
+    </div>
+
+    <div class="trust-principles reveal">
+        <article class="trust-principle">
+            <span class="trust-number">01</span>
+            <div><h3 data-en="Local processing" data-es="Procesamiento local">Local processing</h3><p data-en="Jobs are processed directly on your Windows PC. No cloud processing and no production artwork uploads." data-es="Los trabajos se procesan directamente en tu PC con Windows. Sin procesamiento en la nube ni cargas de diseños de producción.">Jobs are processed directly on your Windows PC. No cloud processing and no production artwork uploads.</p></div>
+        </article>
+        <article class="trust-principle">
+            <span class="trust-number">02</span>
+            <div><h3 data-en="Your files stay yours" data-es="Tus archivos siguen siendo tuyos">Your files stay yours</h3><p data-en="PDFs, separations, exports and private file paths are not transmitted to our servers." data-es="Los PDF, las separaciones, las exportaciones y las rutas privadas de archivos no se transmiten a nuestros servidores.">PDFs, separations, exports and private file paths are not transmitted to our servers.</p></div>
+        </article>
+        <article class="trust-principle">
+            <span class="trust-number">03</span>
+            <div><h3 data-en="Transparent connections" data-es="Conexiones transparentes">Transparent connections</h3><p data-en="Update checks, license operations and optional online services may use the internet. They are separate from local RIP processing." data-es="Las comprobaciones de actualizaciones, las operaciones de licencia y los servicios en línea opcionales pueden usar Internet. Son independientes del procesamiento RIP local.">Update checks, license operations and optional online services may use the internet. They are separate from local RIP processing.</p></div>
+        </article>
+        <article class="trust-principle">
+            <span class="trust-number">04</span>
+            <div><h3 data-en="Data only with authorization" data-es="Datos solo con autorización">Data only with authorization</h3><p data-en="Reports and auxiliary data are not sent without your explicit authorization. Production files, job names and private paths are not included." data-es="Los informes y datos auxiliares no se envían sin tu autorización explícita. No se incluyen archivos de producción, nombres de trabajos ni rutas privadas.">Reports and auxiliary data are not sent without your explicit authorization. Production files, job names and private paths are not included.</p></div>
+        </article>
     </div>
 </section>
 
