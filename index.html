@@ -1034,9 +1034,16 @@
         .feature-choice[aria-pressed="true"] .feature-choice-mark { transform:rotate(45deg); border-color:var(--ember); background:rgba(255,92,28,.12); }
         .feature-detail { min-height:460px; position:relative; overflow:hidden; isolation:isolate; background:linear-gradient(145deg,#141417 0%,#0d0d0f 72%); border:1px solid var(--line-strong); padding:clamp(28px,4vw,58px); display:flex; flex-direction:column; justify-content:space-between; }
         .feature-detail::before { content:''; position:absolute; inset:0; z-index:-1; opacity:.42; background-image:radial-gradient(rgba(255,255,255,.13) .7px,transparent .8px); background-size:9px 9px; mask-image:linear-gradient(135deg,#000,transparent 68%); }
-        .feature-vector { position:absolute; width:min(68%,390px); aspect-ratio:1; right:-8%; top:5%; z-index:-1; opacity:.75; pointer-events:none; will-change:transform; }
-        .feature-vector circle,.feature-vector path,.feature-vector line { fill:none; stroke-width:1; vector-effect:non-scaling-stroke; }
-        .feature-vector .vector-c { stroke:#00a9dc; }.feature-vector .vector-m { stroke:#e33b91; }.feature-vector .vector-y { stroke:#f1c332; }.feature-vector .vector-k { stroke:rgba(255,255,255,.5); }
+        .feature-vector { position:absolute; width:min(68%,390px); aspect-ratio:1; right:-5%; top:3%; z-index:0; opacity:.58; pointer-events:none; will-change:transform; transition:opacity .35s; }
+        .feature-visual-set { opacity:0; transform:translate3d(24px,10px,0) scale(.88) rotate(-5deg); transform-origin:center; transition:opacity .55s ease,transform .7s cubic-bezier(.2,.75,.2,1); }
+        .feature-visual-set.is-active { opacity:1; transform:translate3d(0,0,0) scale(1) rotate(0); }
+        .feature-vector circle,.feature-vector path,.feature-vector line,.feature-vector rect { vector-effect:non-scaling-stroke; }
+        .feature-vector .vector-c { stroke:#00a9dc; fill:none; stroke-width:1.2; }.feature-vector .vector-m { stroke:#e33b91; fill:none; stroke-width:1.2; }.feature-vector .vector-y { stroke:#f1c332; fill:none; stroke-width:1.2; }.feature-vector .vector-k { stroke:rgba(255,255,255,.5); fill:none; stroke-width:1.2; }
+        .feature-detail.is-switching .feature-detail-head,.feature-detail.is-switching .feature-detail-copy { animation:featureBringForward .48s cubic-bezier(.2,.75,.2,1) both; }
+        @keyframes featureBringForward { from { opacity:.25; transform:translate3d(0,18px,0) scale(.985); filter:blur(3px); } to { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); } }
+        .feature-choice[aria-pressed="true"] { position:relative; }
+        .feature-choice[aria-pressed="true"] .feature-choice-number { color:var(--safety); }
+        .feature-choice[aria-pressed="true"] .feature-choice-title { transform:translateX(5px); transition:transform .35s var(--ease-out); }
         .feature-detail-head { position:relative; z-index:1; }
         .feature-detail-kicker { color:var(--ember-2); font:500 .58rem var(--font-mono); letter-spacing:.2em; text-transform:uppercase; margin-bottom:24px; }
         .feature-detail-title { max-width:560px; color:var(--ink); font:900 clamp(2.1rem,4.2vw,4.4rem)/.91 var(--font-display); letter-spacing:-.015em; text-transform:uppercase; }
@@ -2068,13 +2075,61 @@
             </div>
             <article class="feature-detail" id="featureDetail" aria-live="polite" aria-atomic="true">
                 <svg class="feature-vector" id="featureVector" viewBox="0 0 420 420" aria-hidden="true">
-                    <circle class="vector-c" cx="190" cy="190" r="132" stroke-dasharray="2 7"/>
-                    <circle class="vector-m" cx="220" cy="176" r="132" stroke-dasharray="2 7"/>
-                    <circle class="vector-y" cx="205" cy="218" r="132" stroke-dasharray="2 7"/>
-                    <circle class="vector-k" cx="205" cy="198" r="94"/>
-                    <path class="vector-c" d="M205 12V408M12 205H408" opacity=".45"/>
-                    <path class="vector-m" d="M68 68L342 342M342 68L68 342" opacity=".45"/>
-                    <circle class="vector-y" cx="205" cy="198" r="48"/>
+                    <g class="feature-visual-set is-active" data-visual="0">
+                        <circle class="vector-c" cx="190" cy="190" r="132" stroke-dasharray="2 7"/>
+                        <circle class="vector-m" cx="220" cy="176" r="132" stroke-dasharray="2 7"/>
+                        <circle class="vector-y" cx="205" cy="218" r="132" stroke-dasharray="2 7"/>
+                        <circle class="vector-k" cx="205" cy="198" r="94"/>
+                        <path class="vector-c" d="M205 12V408M12 205H408" opacity=".45"/>
+                        <path class="vector-m" d="M68 68L342 342M342 68L68 342" opacity=".45"/>
+                        <circle class="vector-y" cx="205" cy="198" r="48"/>
+                    </g>
+                    <g class="feature-visual-set" data-visual="1">
+                        <circle cx="210" cy="210" r="125" fill="none" stroke="#777" stroke-dasharray="3 8"/>
+                        <circle cx="145" cy="155" r="66" fill="#00a9dc" fill-opacity=".68"/>
+                        <circle cx="250" cy="155" r="66" fill="#e33b91" fill-opacity=".65"/>
+                        <circle cx="198" cy="250" r="66" fill="#f1c332" fill-opacity=".68"/>
+                        <path d="M210 55V365M55 210H365" stroke="#fff" stroke-opacity=".5" fill="none"/>
+                        <circle cx="210" cy="210" r="18" fill="#111" stroke="#fff"/>
+                    </g>
+                    <g class="feature-visual-set" data-visual="2">
+                        <rect x="66" y="75" width="288" height="270" rx="4" fill="none" stroke="#aaa" stroke-width="2"/>
+                        <path d="M95 110H325V310H95Z" fill="none" stroke="#00a9dc" stroke-width="2" stroke-dasharray="5 6"/>
+                        <path d="M125 145L195 125L250 180L300 160M125 265L180 220L240 260L300 230" fill="none" stroke="#e33b91" stroke-width="8"/>
+                        <circle cx="125" cy="145" r="13" fill="#f1c332"/><circle cx="300" cy="230" r="13" fill="#f1c332"/>
+                        <path d="M125 145L82 102M300 230L350 280" stroke="#f1c332" stroke-width="2"/>
+                    </g>
+                    <g class="feature-visual-set" data-visual="3">
+                        <path d="M95 120Q210 65 325 120V295Q210 350 95 295Z" fill="#777" fill-opacity=".12" stroke="#aaa" stroke-width="2"/>
+                        <path d="M110 135Q210 90 310 135V280Q210 325 110 280Z" fill="#00a9dc" fill-opacity=".22" stroke="#00a9dc" stroke-width="2"/>
+                        <path d="M125 150Q210 112 295 150V265Q210 305 125 265Z" fill="#e33b91" fill-opacity=".22" stroke="#e33b91" stroke-width="2"/>
+                        <path d="M140 165Q210 135 280 165V250Q210 280 140 250Z" fill="#f1c332" fill-opacity=".22" stroke="#f1c332" stroke-width="2"/>
+                        <path d="M210 78V340" stroke="#fff" stroke-opacity=".6" stroke-dasharray="3 7"/>
+                    </g>
+                    <g class="feature-visual-set" data-visual="4">
+                        <defs><pattern id="featureHalftoneDots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.2" fill="#f1c332"/></pattern></defs>
+                        <rect x="65" y="65" width="290" height="290" fill="url(#featureHalftoneDots)" opacity=".9"/>
+                        <circle cx="210" cy="210" r="105" fill="#0d0d0f" stroke="#00a9dc" stroke-width="2"/>
+                        <path d="M210 92V328M92 210H328" stroke="#e33b91" stroke-width="2"/>
+                        <circle cx="210" cy="210" r="53" fill="none" stroke="#f1c332" stroke-width="3"/>
+                    </g>
+                    <g class="feature-visual-set" data-visual="5">
+                        <rect x="68" y="76" width="284" height="268" rx="5" fill="#fff" fill-opacity=".04" stroke="#aaa"/>
+                        <path d="M95 118H325M95 148H245" stroke="#aaa" stroke-width="5"/>
+                        <rect x="95" y="180" width="230" height="48" fill="#00a9dc" fill-opacity=".18" stroke="#00a9dc"/>
+                        <rect x="95" y="244" width="150" height="15" fill="#e33b91" fill-opacity=".7"/>
+                        <rect x="95" y="272" width="190" height="15" fill="#f1c332" fill-opacity=".7"/>
+                        <circle cx="302" cy="251" r="20" fill="none" stroke="#f1c332" stroke-width="3"/>
+                        <path d="M292 251L300 259L314 241" fill="none" stroke="#f1c332" stroke-width="3"/>
+                    </g>
+                    <g class="feature-visual-set" data-visual="6">
+                        <path d="M105 105H315L340 145H130Z" fill="#00a9dc" fill-opacity=".22" stroke="#00a9dc"/>
+                        <path d="M80 165H290L315 205H105Z" fill="#e33b91" fill-opacity=".22" stroke="#e33b91"/>
+                        <path d="M105 225H315L340 265H130Z" fill="#f1c332" fill-opacity=".22" stroke="#f1c332"/>
+                        <path d="M130 285H340" stroke="#fff" stroke-width="2"/>
+                        <path d="M210 85V325" stroke="#fff" stroke-opacity=".55" stroke-dasharray="4 7"/>
+                        <circle cx="210" cy="145" r="12" fill="#00a9dc"/><circle cx="185" cy="205" r="12" fill="#e33b91"/><circle cx="235" cy="265" r="12" fill="#f1c332"/>
+                    </g>
                 </svg>
                 <div class="feature-detail-head">
                     <div class="feature-detail-kicker" id="featureDetailKicker">FUNCTION 01 / 07</div>
@@ -3149,7 +3204,9 @@ buttons.forEach((b,i)=>b.addEventListener('click',()=>{if(i!==active)render(i,tr
     const kicker = document.getElementById('featureDetailKicker');
     const counter = document.getElementById('featureDetailCounter');
     const vector = document.getElementById('featureVector');
-    if (!choices.length || !title || !description || !vector) return;
+    const detail = document.getElementById('featureDetail');
+    const visuals = vector ? Array.from(vector.querySelectorAll('[data-visual]')) : [];
+    if (!choices.length || !title || !description || !vector || !visuals.length) return;
     const content = [
         { enTitle:"Separation Analysis Engine", esTitle:"Motor de Análisis de Separación", enDesc:"Compares design plates to find overlaps where an ink should be knocked out. It accounts for a configurable trap, excludes shared outlines and leaves preparation plates such as the underbase out of the comparison.", esDesc:"Compara las placas de diseño para detectar solapes donde una tinta debería estar cortada. Considera el trap configurable, excluye los contornos compartidos y deja fuera las placas de preparación, como la base blanca." },
         { enTitle:"Color Library", esTitle:"Biblioteca de Colores", enDesc:"Import and export ASE palettes, save your shop colors and reuse them across jobs. Keep frequently used inks organized without defining them again every time.", esDesc:"Importa y exporta paletas ASE, guarda los colores habituales de tu taller y reutilízalos en distintos trabajos. Mantén organizadas tus tintas sin tener que definirlas nuevamente cada vez." },
@@ -3160,7 +3217,7 @@ buttons.forEach((b,i)=>b.addEventListener('click',()=>{if(i!==active)render(i,tr
         { enTitle:"Automatic Plate Role Detection", esTitle:"Detección Automática del Rol de Placa", enDesc:"HRP identifies each plate as design, underbase or blocker using the job manifest and ink names. That role determines which plates enter knockout analysis and the order in which they are displayed. Ambiguous ink names can lead to a wrong classification.", esDesc:"HRP identifica si una placa corresponde al diseño, la base o el bloqueador mediante el manifiesto del trabajo y los nombres de las tintas. Utiliza esa clasificación para determinar qué placas participan en el análisis de knockout y cómo se organizan. Los nombres ambiguos pueden provocar una clasificación incorrecta." }
     ];
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let active = 0, typingToken = 0, scrollFrame = 0;
+    let active = 0, typingToken = 0, scrollFrame = 0, animationTimer = 0;
     function language() { return document.documentElement.lang === 'es' ? 'es' : 'en'; }
     function revealText(text, animate) {
         const token = ++typingToken;
@@ -3183,15 +3240,31 @@ buttons.forEach((b,i)=>b.addEventListener('click',()=>{if(i!==active)render(i,tr
         active = index;
         const item = content[index], lang = language(), number = String(index + 1).padStart(2, '0');
         choices.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+        visuals.forEach((group, i) => group.classList.toggle('is-active', i === index));
         title.textContent = lang === 'es' ? item.esTitle : item.enTitle;
         kicker.textContent = (lang === 'es' ? 'FUNCIÓN ' : 'FUNCTION ') + number + ' / 07';
         counter.textContent = number + ' / 07';
         revealText(lang === 'es' ? item.esDesc : item.enDesc, animate);
+        if (animate && !reduced.matches && detail) {
+            detail.classList.remove('is-switching');
+            void detail.offsetWidth;
+            detail.classList.add('is-switching');
+            window.clearTimeout(animationTimer);
+            animationTimer = window.setTimeout(() => detail.classList.remove('is-switching'), 520);
+        }
         vector.style.setProperty('--feature-turn', (index * 5 - 15) + 'deg');
     }
-    choices.forEach((button, index) => button.addEventListener('click', () => {
-        if (index !== active) render(index, true);
-    }));
+    choices.forEach((button, index) => {
+        button.addEventListener('click', () => { if (index !== active) render(index, true); });
+        button.addEventListener('keydown', event => {
+            let next = null;
+            if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % choices.length;
+            if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + choices.length) % choices.length;
+            if (event.key === 'Home') next = 0;
+            if (event.key === 'End') next = choices.length - 1;
+            if (next !== null) { event.preventDefault(); choices[next].focus(); render(next, true); }
+        });
+    });
     const observer = new MutationObserver(() => render(active, false));
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     function moveVector() {
@@ -3199,7 +3272,7 @@ buttons.forEach((b,i)=>b.addEventListener('click',()=>{if(i!==active)render(i,tr
         if (reduced.matches) { vector.style.transform = 'none'; return; }
         const rect = root.getBoundingClientRect();
         const progress = Math.max(-1, Math.min(1, (window.innerHeight * .5 - (rect.top + rect.height * .5)) / (window.innerHeight + rect.height)));
-        vector.style.transform = 'translate3d(0,' + (progress * -46) + 'px,0) rotate(' + (progress * 8) + 'deg)';
+        vector.style.transform = 'translate3d(' + (progress * 24) + 'px,' + (progress * -78) + 'px,0) rotate(' + (progress * 13 + active * 2) + 'deg)';
     }
     window.addEventListener('scroll', () => {
         if (!scrollFrame) scrollFrame = window.requestAnimationFrame(moveVector);
